@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=1.24.0">
+<link rel="stylesheet" href="../../assets/site.css?v=1.25.0">
 <style>
 /* Layout: cover band, host speech, three cards (lesson 1, lesson 2, practice; 3 → 1 columns), parent tips */
 .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -60,8 +60,8 @@
       <div class="body">
         <span class="tag">練習場</span>
         <h2>第九單元 練習場</h2>
-        <ul><li>課本的題目、做做看</li><li>練習百分百（九）</li><li>隨機 15 題或全部題目</li></ul>
-        <div class="meta"><span>題庫 91 題＋加分 7 題</span><span>課本 p.116～130</span></div>
+        <ul><li>課本的題目、做做看</li><li>練習百分百（九）</li><li>習作的題目</li><li>隨機 15 題或全部題目</li></ul>
+        <div class="meta"><span>題庫 166 題＋加分 7 題</span><span>課本 p.116～130・習作 p.104～115</span></div>
         <span class="go">開始<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
       </div>
     </a>
@@ -74,12 +74,12 @@
       <li>第 2 課用分數條：拼起來做加法、拿走幾格做減法、一份一份放下去做整數倍。</li>
       <li>數學課不朗讀，題目讓孩子自己讀。要計算的題目請用紙筆算，再用畫面上的數字鍵盤填答案；分數會出現整數、分子、分母的格子。</li>
       <li>題目是固定的（照課本的數字），每一題都有題號（例如 C8），答錯時紅皮敏敏會說要翻到課本第幾頁。題目寫「用帶分數表示」時，要照題目的寫法填。</li>
-      <li>練習場可以選「全部題目」照題號一題一題做，也可以隨機 15 題；做錯的題目可以再練一次。</li>
+      <li>練習場可以選「全部題目」照題號一題一題做，也可以隨機 15 題；做錯的題目可以再練一次。練習場也有習作的題目（J～M 組，習作 p.104～115，可以選「全部習作題」只練習作），答錯時會提示翻到習作第幾頁。</li>
     </ol>
   </section>
 </div>
 
-<script src="../../assets/pikmin.js?v=1.24.0"></script>
+<script src="../../assets/pikmin.js?v=1.25.0"></script>
 <script>
 const {pikG,pikAt,shuffle,KEYS}=Pik;
 /* 圓形切成 d 份，塗 f 份 */
@@ -112,7 +112,7 @@ document.getElementById('art3').innerHTML=`<rect width="320" height="180" fill="
 document.getElementById('intro').innerHTML=`<svg viewBox="-5 -24 110 178" aria-hidden="true"><g class="pik wave">${pikG('yellow')}</g></svg><p>我是黃皮敏敏！分數也可以比 1 大喔！把蛋糕切一切、把蔥油餅湊一湊，還要學分數的加、減和整數倍，一起出發吧！</p>`;
 </script>
 <footer class="fan-note" style="text-align:center;font-size:13px;color:#56627c;padding:4px 16px 20px">非官方、粉絲自製教材・僅供學習使用</footer>
-<script src="../../assets/catalog.js?v=1.24.0"></script>
-<script src="../../assets/report.js?v=1.24.0"></script>
+<script src="../../assets/catalog.js?v=1.25.0"></script>
+<script src="../../assets/report.js?v=1.25.0"></script>
 </body>
 </html>

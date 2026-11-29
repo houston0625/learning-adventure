@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=1.24.0">
+<link rel="stylesheet" href="../../assets/site.css?v=1.25.0">
 <style>
 /* Layout: cover band, host speech, three cards (3 → 1 columns), parent tips */
 .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -60,8 +60,8 @@
       <div class="body">
         <span class="tag">練習場</span>
         <h2>第八單元 練習場</h2>
-        <ul><li>選算式、一步一步算</li><li>答案一樣嗎</li><li>加分題：動動腦</li></ul>
-        <div class="meta"><span>81 題＋加分 8 題</span><span>課本 p.99～114</span></div>
+        <ul><li>選算式、一步一步算</li><li>答案一樣嗎</li><li>習作的題目</li><li>加分題：動動腦</li></ul>
+        <div class="meta"><span>162 題＋加分 8 題</span><span>課本 p.99～114・習作 p.91～102</span></div>
         <span class="go">開始<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
       </div>
     </a>
@@ -72,13 +72,13 @@
     <ol>
       <li>這個單元的重點是「把問題用一個算式記下來」：應用題先從四個算式選出正確的一個（錯誤選項是少了括號、順序對調、加減用反這些常見錯誤），再用紙筆算出答案。</li>
       <li>計算的規則：有括號先算括號；沒有括號時，只有加減或只有乘除就由左而右，加減乘除混合就先乘除後加減。互動關會讓孩子點出「先算的部分」，算式一步一步縮短。</li>
-      <li>數學課不朗讀，題目讓孩子自己讀。練習場的題目是固定數字（照課本），題號固定；答錯時會提示翻到課本第幾頁。</li>
+      <li>數學課不朗讀，題目讓孩子自己讀。練習場的題目是固定數字（照課本和習作），題號固定；答錯時會提示翻到課本或習作第幾頁。練習場也有習作的題目（習作 p.92～102，可以選「全部習作題」只練習作）。</li>
       <li>每一關都可以直接點上方的關卡跳過去；最後的小測驗每次重新出題，可以一直挑戰。課本 p.112 的「動動腦」做成加分題。</li>
     </ol>
   </section>
 </div>
 
-<script src="../../assets/pikmin.js?v=1.24.0"></script>
+<script src="../../assets/pikmin.js?v=1.25.0"></script>
 <script>
 const {pikG,pikAt,shuffle,KEYS}=Pik;
 const F='font-family="Fredoka,sans-serif" font-weight="700"';
@@ -105,7 +105,7 @@ document.getElementById('art3').innerHTML=`<rect width="320" height="180" fill="
 document.getElementById('intro').innerHTML=`<svg viewBox="-5 -24 110 178" aria-hidden="true"><g class="pik wave">${pikG('yellow')}</g></svg><p>我是黃皮敏敏！奇奇和妙妙去逛美食展，買了好多小吃。兩個步驟的問題，可以用一個算式記下來。有括號先算括號，再來先乘除、後加減，一起來挑戰吧！</p>`;
 </script>
 <footer class="fan-note" style="text-align:center;font-size:13px;color:#56627c;padding:4px 16px 20px">非官方、粉絲自製教材・僅供學習使用</footer>
-<script src="../../assets/catalog.js?v=1.24.0"></script>
-<script src="../../assets/report.js?v=1.24.0"></script>
+<script src="../../assets/catalog.js?v=1.25.0"></script>
+<script src="../../assets/report.js?v=1.25.0"></script>
 </body>
 </html>

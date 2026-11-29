@@ -4,6 +4,7 @@
 
    單元檔呼叫 MATHUNIT.make({no, name, pages, GROUPS, LESSONS, BG}) 拿到 lesson('6-1')、practicePage()、items()：
      GROUPS=[{g:'A', name:'認識三角形', pages:'72', items:[題目…], bonus:false}…]   ← 題庫（題號照這個順序）
+       習作的組別加 book:'習'，題目頁碼寫 '習70'（答錯說「翻到習作第 70 頁」）；cfg.wbPages:'69～80' 是這個單元的習作頁碼
      LESSONS['6-1']={title, master, pages, who, hello, levels:[…], notes:[[顏色, 標題, [重點…]]…]}
        levels 的兩種寫法：
          題庫關 {label, g:'A' 或 ['A','B'], n:6, p:'72', intro:'一句話'}           ← 從題庫組別抽 n 題
@@ -75,9 +76,13 @@ const MATHUNIT=(()=>{
     function practicePage(){
       DRILL.setBG(BG.all);
       const main=GROUPS.filter(G=>!G.bonus),bonus=GROUPS.filter(G=>G.bonus);
-      const sets=[{name:'全部題目',sub:`整個單元・課本 p.${cfg.pages}`,items:main.flatMap(G=>G.items)}]
-        .concat(main.map(G=>({name:`${G.g} ${G.name}`,sub:`課本 p.${G.pages}・${G.items.length} 題`,items:G.items})))
-        .concat(bonus.map(G=>({name:`加分題：${G.name}`,sub:`課本 p.${G.pages}・${G.items.length} 題`,items:G.items})));
+      /* 習作的組別寫 book:'習'（題目頁碼寫 '習70'），範圍說明會寫「習作 p.」；有習作組時另外多一個「全部習作題」 */
+      const bk=G=>G.book==='習'?'習作':'課本';
+      const wb=main.filter(G=>G.book==='習');
+      const sets=[{name:'全部題目',sub:`整個單元・課本 p.${cfg.pages}${cfg.wbPages?`、習作 p.${cfg.wbPages}`:''}`,items:main.flatMap(G=>G.items)}]
+        .concat(wb.length?[{name:'全部習作題',sub:`習作 p.${cfg.wbPages||''}・${wb.reduce((a,G)=>a+G.items.length,0)} 題`,items:wb.flatMap(G=>G.items)}]:[])
+        .concat(main.map(G=>({name:`${G.g} ${G.name}`,sub:`${bk(G)} p.${G.pages}・${G.items.length} 題`,items:G.items})))
+        .concat(bonus.map(G=>({name:`加分題：${G.name}`,sub:`${bk(G)} p.${G.pages}・${G.items.length} 題`,items:G.items})));
       SCENES=[{label:'練習場',build:()=>DRILL.practice({title:`第${no}單元 練習場`,n:15,sets})}];
       done=[false];
       goTo(0);

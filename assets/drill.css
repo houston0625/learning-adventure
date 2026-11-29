@@ -133,3 +133,7 @@
 
 /* 分數和單位排在同一行（按鈕是直的 flex） */
 .ans .frl,.opt .frl{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:4px}
+
+/* 複選的選項是 0～9：五欄 */
+.answers.dq-digits{grid-template-columns:repeat(5,minmax(0,1fr))}
+.answers.dq-digits .ans{min-height:52px;font:700 24px var(--f-display);flex-direction:row;gap:6px}

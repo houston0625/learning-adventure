@@ -210,9 +210,11 @@ const DRILL=(()=>{
       });
     }
     else if(it.k==='multi'){
-      opts=shuffle(it.o.concat(it.x));
+      /* 選項全部是一位數（例如「□ 裡可以填哪些數字」）：照 0～9 排成五欄，比較好找 */
+      const digits=it.o.concat(it.x).every(t=>/^\d$/.test(String(t)));
+      opts=digits?it.o.concat(it.x).sort((a,b)=>a-b):shuffle(it.o.concat(it.x));
       stage.innerHTML=board(it,{prog:o.prog});
-      box.innerHTML=panelHead(it)+`<div class="answers two">${opts.map(t=>`<button class="ans tog" data-t="${esc(t)}"><span class="dq-box"></span>${fh(t)}</button>`).join('')}</div><button class="primary-btn wide dq-ok">好了</button>`;
+      box.innerHTML=panelHead(it)+`<div class="answers ${digits?'dq-digits':'two'}">${opts.map(t=>`<button class="ans tog" data-t="${esc(t)}"><span class="dq-box"></span>${fh(t)}</button>`).join('')}</div><button class="primary-btn wide dq-ok">好了</button>`;
       box.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{b.classList.toggle('on');sfx.pop();});
       box.querySelector('.dq-ok').onclick=()=>{
         const on=[...box.querySelectorAll('.tog.on')];
