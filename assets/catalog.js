@@ -32,6 +32,14 @@ window.CATALOG = [
         { name: '第九課 練習', file: 'practice-9.html' },
         { name: '第九課補充 成語挑戰', file: 'idioms-9.html' }
       ] },
+      { name: '第四單元', dir: 'unit-4', lessons: [
+        { name: '第十課 生字卡', file: 'hanzi-10.html' },
+        { name: '第十課 練習', file: 'practice-10.html' },
+        { name: '第十一課 生字卡', file: 'hanzi-11.html' },
+        { name: '第十一課 練習', file: 'practice-11.html' },
+        { name: '第十二課 生字卡', file: 'hanzi-12.html' },
+        { name: '第十二課 練習', file: 'practice-12.html' }
+      ] },
       { name: '字音字形', dir: 'zyzx', lessons: [
         { name: '第 1 頁 字音（一） 1～50', file: 'test-1.html' },
         { name: '第 2 頁 字音（一） 51～100', file: 'test-2.html' },

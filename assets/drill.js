@@ -16,11 +16,12 @@
      sort  分類     item:'名稱'，b:'正確的籃子'，bs:[所有籃子]
      tap   點圖     fig:'圖的名字'，part:'部位代號'，name:'部位名稱'
      place 放位置   fig:'圖的名字'，item:'植物代號'，name:'植物名稱'，zone:'區域代號'
+     write 生字手寫 c:'要寫的字'，zy:'注音'，full:'完整句子'（q 是把字換成（注音）的句子）；寫完按「對答案」看課本的字，自己按「寫對了」或「再寫一次」（2026-11-29 使用者決定：不自動判斷筆順）
    閱讀題：任何題型加上 read:'文章代號'，題目上方會出現「看文章」按鈕；文章放在 DRILL.READ[代號]={title, parts:[{h:'小標題', p:['段落'…]}]} */
 
 const DRILL=(()=>{
-  const KIND={one:'單選',pic:'看圖選',fill:'填空',odd:'找不同',tf:'是非',multi:'複選',order:'排序',match:'配對',sort:'分類',tap:'點圖',place:'放位置'};
-  const HOW={one:'選一個答案',pic:'看圖，選一個答案',fill:'選出空格裡的詞',odd:'找出不一樣的那一個',tf:'這句話對不對？',multi:'選出所有對的，再按「好了」',order:'依照順序一個一個點',match:'先點上面的名字，再點下面的說明',sort:'放進正確的籃子（點下面或舞台上的籃子）',tap:'點舞台上的圖',place:'點水池裡的位置'};
+  const KIND={one:'單選',pic:'看圖選',fill:'填空',odd:'找不同',tf:'是非',multi:'複選',order:'排序',match:'配對',sort:'分類',tap:'點圖',place:'放位置',write:'寫國字'};
+  const HOW={one:'選一個答案',pic:'看圖，選一個答案',fill:'選出空格裡的詞',odd:'找出不一樣的那一個',tf:'這句話對不對？',multi:'選出所有對的，再按「好了」',order:'依照順序一個一個點',match:'先點上面的名字，再點下面的說明',sort:'放進正確的籃子（點下面或舞台上的籃子）',tap:'點舞台上的圖',place:'點水池裡的位置',write:'看注音，在格子裡寫出國字'};
   const ART={},FIG={},READ={};          /* 單元自己的圖：ART 看圖題（約 300×200，中心 0,0）；FIG 點圖、放位置用的整個舞台 */
   let BG=()=>'<rect width="800" height="450" fill="#CBEAFF"/>';
   let BOOK='課本';              /* 答錯時要翻的書：預設「課本」，國語習作練習用 setBook('習作') */
@@ -107,6 +108,7 @@ const DRILL=(()=>{
     return `<div class="dq-head"><span class="dq-kind">${KIND[it.k]}</span><span class="dq-how">${HOW[it.k]}</span>${it.read&&READ[it.read]?`<button class="dq-read" data-read="${it.read}">看文章</button>`:''}<button class="icon-btn dq-say" aria-label="聽題目">${ICON_SPK}</button></div>`;
   }
   function sayText(it,opts){
+    if(it.k==='write')return it.full;
     let t=it.q;
     if(it.k==='tf')t+='。對，還是不對？';
     else if(opts&&opts.length)t+='。'+opts.join('，');
@@ -252,6 +254,37 @@ const DRILL=(()=>{
       };
       box.querySelectorAll('.ans').forEach(btn=>btn.onclick=()=>pickB(btn.dataset.b,btn));
       stage.onclick=e=>{const g=e.target.closest('.dq-bin');if(!g)return;const b=g.dataset.b;pickB(b,box.querySelector(`.ans[data-b="${CSS.escape(b)}"]`));};
+    }
+    else if(it.k==='write'){
+      /* 生字手寫：舞台上是句子和一個田字格（對答案後出現課本的字），面板是寫字板 */
+      let shown=false;
+      const drawW=()=>{stage.innerHTML=board(it,{prog:o.prog,body:y=>{
+        const sz=Math.min(230,420-y-8),x=400-sz/2,yy=y+(420-y-sz)/2;
+        let g=`<rect x="${x}" y="${yy}" width="${sz}" height="${sz}" rx="10" fill="#FFFFFF" stroke="#E2A8A0" stroke-width="4"/><path d="M${x+sz/2},${yy} V${yy+sz} M${x},${yy+sz/2} H${x+sz}" stroke="#F0C9C4" stroke-width="2" stroke-dasharray="8 6"/>`;
+        g+=shown?`<text x="400" y="${yy+sz*.8}" text-anchor="middle" class="dq-kai" style="font-size:${sz*.82}px">${esc(it.c)}</text><text x="${x+sz+14}" y="${yy+30}" class="dq-t" style="font-size:22px;fill:#C03221">${esc(it.zy)}</text>`
+                :`<text x="400" y="${yy+sz/2+24}" text-anchor="middle" class="dq-t" style="font-size:64px;fill:#C9D6E6">？</text>`;
+        return g;}});};
+      box.innerHTML=panelHead(it)+`<div class="dq-pad"><canvas width="600" height="600" aria-label="寫字格"></canvas></div><div class="dq-wbar"></div>`;
+      const cv=box.querySelector('canvas'),g=cv.getContext('2d'),bar=box.querySelector('.dq-wbar');
+      const guide=()=>{g.clearRect(0,0,600,600);g.strokeStyle='#f0c4be';g.lineWidth=3;g.setLineDash([14,12]);g.beginPath();g.moveTo(300,0);g.lineTo(300,600);g.moveTo(0,300);g.lineTo(600,300);g.stroke();g.setLineDash([]);};
+      let drawing=false,last=null;
+      const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height];};
+      cv.onpointerdown=e=>{if(shown)return;drawing=true;last=pt(e);cv.setPointerCapture(e.pointerId);};
+      cv.onpointermove=e=>{if(!drawing)return;const p=pt(e);g.strokeStyle='#1e2a45';g.lineWidth=24;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(...last);g.lineTo(...p);g.stroke();last=p;};
+      cv.onpointerup=cv.onpointercancel=()=>{drawing=false;};
+      const writing=()=>{
+        shown=false;drawW();guide();
+        bar.innerHTML=`<button class="ghost-btn dq-clr">擦掉</button><button class="primary-btn dq-chk">對答案</button>`;
+        bar.querySelector('.dq-clr').onclick=()=>{sfx.click();guide();};
+        bar.querySelector('.dq-chk').onclick=()=>{
+          unlockAudio();shown=true;drawW();sfx.pop();
+          const t=`和課本的「${it.c}」比一比，筆畫都寫對了嗎？`;setDialog('purple',t);say(t);
+          bar.innerHTML=`<button class="ghost-btn dq-again">再寫一次</button><button class="primary-btn dq-right">寫對了</button>`;
+          bar.querySelector('.dq-right').onclick=()=>{bar.querySelectorAll('button').forEach(b=>b.disabled=true);finish();};
+          bar.querySelector('.dq-again').onclick=()=>{miss(null,'沒關係，看清楚再寫一次！');writing();};
+        };
+      };
+      writing();
     }
     else if(it.k==='tap'){
       const fig=FIG[it.fig];

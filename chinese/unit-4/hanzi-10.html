@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-title" content="第十課 生字卡">
+<title>第十課 生字卡</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/core.css?v=1.22.0">
+<link rel="stylesheet" href="../../assets/zhuyin.css?v=1.22.0">
+<link rel="stylesheet" href="../../assets/chinese.css?v=1.22.0">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="unit">國語四上・第十課 奇幻旋律</span>
+      <h1>第十課 生字卡</h1>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <a id="homeBtn" class="home-btn" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="currentColor"/></svg><span>回單元</span></a>
+    <button id="soundBtn" class="sound" aria-pressed="true"></button>
+  </header>
+
+  <main id="playView" class="play">
+    <div class="stage-wrap"><svg id="stage" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet" role="img" aria-label="第十課 生字卡"></svg></div>
+    <aside class="side">
+      <section class="dialog" id="dialog" aria-live="polite">
+        <div class="portrait" id="portrait"></div>
+        <div class="bubble">
+          <span class="who" id="who"></span>
+          <p id="line"></p>
+          <div class="dlg-actions">
+            <button id="replayBtn" class="icon-btn" aria-label="再聽一次"></button>
+            <button id="moreBtn" class="more" hidden></button>
+          </div>
+        </div>
+      </section>
+      <div class="task" id="task"></div>
+      <div class="controls" id="controls"></div>
+      <nav class="nav">
+        <button id="prevBtn">上一步</button>
+        <button id="nextBtn" class="primary">下一步</button>
+      </nav>
+    </aside>
+  </main>
+
+  <main id="quizView" class="quiz" hidden></main>
+</div>
+
+<div id="notes" class="notes" hidden role="dialog" aria-modal="true" aria-label="重點整理">
+  <div class="notes-card">
+    <h2>重點整理</h2>
+    <div class="notes-grid"></div>
+    <div class="notes-actions">
+      <button class="ghost-btn" id="readNotes"></button>
+      <button class="primary-btn" id="closeNotes">看完了</button>
+    </div>
+  </div>
+</div>
+<footer class="fan-note">非官方、粉絲自製教材・僅供學習使用</footer>
+<script src="../../assets/pikmin.js?v=1.22.0"></script>
+<script src="../../assets/zhuyin.js?v=1.22.0"></script>
+<script src="../../assets/zhuyin-data.js?v=1.22.0"></script>
+<script src="../../assets/core.js?v=1.22.0"></script>
+<script src="../../assets/chinese.js?v=1.22.0"></script>
+<script>
+/* 第十課 生字卡：課本 p114「我會寫字」15 個生字（注音、部首、部首注音、部首外筆畫／總筆畫都照課本）。
+   點生字看注音、部首、筆畫、造詞，再用手指在格子裡寫寫看（chinese.js 的 CN.hanzi）。 */
+const {plainArt}=CN;
+const HANZI=[
+  {"c":"幻","zy":"ㄏㄨㄢˋ","bu":"幺","buzy":"ㄧㄠ","n":1,"total":4,"words":["奇幻","夢幻"]},
+  {"c":"旋","zy":"ㄒㄩㄢˊ","bu":"方","buzy":"ㄈㄤ","n":7,"total":11,"words":["旋律","旋轉"]},
+  {"c":"扁","zy":"ㄅㄧㄢˇ","bu":"戶","buzy":"ㄏㄨˋ","n":5,"total":9,"words":["扁平"]},
+  {"c":"瞬","zy":"ㄕㄨㄣˋ","bu":"目","buzy":"ㄇㄨˋ","n":12,"total":17,"words":["一瞬間","瞬息萬變"]},
+  {"c":"驗","zy":"ㄧㄢˋ","bu":"馬","buzy":"ㄇㄚˇ","n":13,"total":23,"words":["體驗","考驗"]},
+  {"c":"牙","zy":"ㄧㄚˊ","bu":"牙","buzy":"ㄧㄚˊ","n":0,"total":4,"words":["牙齒","牙尖尖"]},
+  {"c":"芝","zy":"ㄓ","bu":"艸","buzy":"ㄘㄠˇ","n":4,"total":8,"words":["芝麻"]},
+  {"c":"盜","zy":"ㄉㄠˋ","bu":"皿","buzy":"ㄇㄧㄣˇ","n":7,"total":12,"words":["大盜","強盜"]},
+  {"c":"邁","zy":"ㄇㄞˋ","bu":"辵","buzy":"ㄔㄨㄛˋ","n":13,"total":17,"words":["邁開大步"]},
+  {"c":"困","zy":"ㄎㄨㄣˋ","bu":"囗","buzy":"ㄨㄟˊ","n":4,"total":7,"words":["困難","困住"]},
+  {"c":"龐","zy":"ㄆㄤˊ","bu":"广","buzy":"ㄧㄢˇ","n":16,"total":19,"words":["臉龐","龐大"]},
+  {"c":"搓","zy":"ㄘㄨㄛ","bu":"手","buzy":"ㄕㄡˇ","n":10,"total":13,"words":["搓揉","搓手"]},
+  {"c":"榮","zy":"ㄖㄨㄥˊ","bu":"木","buzy":"ㄇㄨˋ","n":10,"total":14,"words":["榮華富貴","光榮"]},
+  {"c":"富","zy":"ㄈㄨˋ","bu":"宀","buzy":"ㄇㄧㄢˊ","n":9,"total":12,"words":["富貴","豐富"]},
+  {"c":"遍","zy":"ㄅㄧㄢˋ","bu":"辵","buzy":"ㄔㄨㄛˋ","n":9,"total":13,"words":["傳遍","走遍"]}
+];
+SCENES=[{label:'生字卡',build:()=>{
+  CN.hanzi({chars:HANZI,art:plainArt,doneText:'十五個生字都認識了！可以再點生字多寫幾次。'});
+  if(done[cur])setDialog('purple','想再練習，就點一個生字，在格子裡寫寫看。');
+  else talk([{who:'purple',t:'第十課的十五個生字來囉！點一個生字，看看注音、部首和筆畫，再用手指寫寫看。'}]);
+}}];
+done=[false];
+goTo(0);
+</script>
+<script src="../../assets/catalog.js?v=1.22.0"></script>
+<script src="../../assets/report.js?v=1.22.0"></script>
+</body>
+</html>
