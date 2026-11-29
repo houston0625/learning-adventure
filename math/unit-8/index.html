@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-title" content="整數四則計算">
+<title>整數四則計算</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css?v=1.24.0">
+<style>
+/* Layout: cover band, host speech, three cards (3 → 1 columns), parent tips */
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.l1 .tag{background:#fff3c4;color:#8a6400}
+.l2 .tag{background:#e2f5fd;color:#2c6f93}
+.l3 .tag{background:#ffe0dc;color:#b72a22}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="導覽">
+    <a href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="currentColor"/></svg>回大廳</a>
+    <a class="ghost" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>數學</a>
+    <span class="crumb">皮皮學習樂園 › 數學 › 第八單元</span>
+  </nav>
+
+  <header class="cover">
+    <svg id="coverArt" viewBox="0 0 1000 300" role="img" aria-label="整數四則計算封面：美食展的攤位、一個併式和八位皮皮"></svg>
+    <div class="cover-text"><div class="unit">數學四上・第八單元</div><h1>整數四則計算</h1></div>
+  </header>
+
+  <section class="intro" id="intro"></section>
+
+  <main class="cards">
+    <a class="card l1" href="lesson-8-1.html">
+      <svg class="art" id="art1" viewBox="0 0 320 180" aria-hidden="true"></svg>
+      <div class="body">
+        <span class="tag">第 1 課</span>
+        <h2>兩步驟的併式</h2>
+        <ul><li>把問題用一個算式記下來</li><li>沒有括號，由左而右算</li><li>有括號，先算括號</li></ul>
+        <div class="meta"><span>6 關</span><span>小測驗 10 題</span><span>課本 p.100～107</span></div>
+        <span class="go">開始<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+      </div>
+    </a>
+    <a class="card l2" href="lesson-8-2.html">
+      <svg class="art" id="art2" viewBox="0 0 320 180" aria-hidden="true"></svg>
+      <div class="body">
+        <span class="tag">第 2 課</span>
+        <h2>併式與四則混合</h2>
+        <ul><li>先乘除，後加減</li><li>括號可以省略嗎</li><li>四則混合計算的約定</li></ul>
+        <div class="meta"><span>5 關＋加分關</span><span>小測驗 10 題</span><span>課本 p.108～114</span></div>
+        <span class="go">開始<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+      </div>
+    </a>
+    <a class="card l3" href="practice.html">
+      <svg class="art" id="art3" viewBox="0 0 320 180" aria-hidden="true"></svg>
+      <div class="body">
+        <span class="tag">練習場</span>
+        <h2>第八單元 練習場</h2>
+        <ul><li>選算式、一步一步算</li><li>答案一樣嗎</li><li>加分題：動動腦</li></ul>
+        <div class="meta"><span>81 題＋加分 8 題</span><span>課本 p.99～114</span></div>
+        <span class="go">開始<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+      </div>
+    </a>
+  </main>
+
+  <section class="tips">
+    <h3>給爸爸媽媽</h3>
+    <ol>
+      <li>這個單元的重點是「把問題用一個算式記下來」：應用題先從四個算式選出正確的一個（錯誤選項是少了括號、順序對調、加減用反這些常見錯誤），再用紙筆算出答案。</li>
+      <li>計算的規則：有括號先算括號；沒有括號時，只有加減或只有乘除就由左而右，加減乘除混合就先乘除後加減。互動關會讓孩子點出「先算的部分」，算式一步一步縮短。</li>
+      <li>數學課不朗讀，題目讓孩子自己讀。練習場的題目是固定數字（照課本），題號固定；答錯時會提示翻到課本第幾頁。</li>
+      <li>每一關都可以直接點上方的關卡跳過去；最後的小測驗每次重新出題，可以一直挑戰。課本 p.112 的「動動腦」做成加分題。</li>
+    </ol>
+  </section>
+</div>
+
+<script src="../../assets/pikmin.js?v=1.24.0"></script>
+<script>
+const {pikG,pikAt,shuffle,KEYS}=Pik;
+const F='font-family="Fredoka,sans-serif" font-weight="700"';
+const awning=(w,n,c1,c2)=>{let s='';const d=w/n;for(let i=0;i<n;i++)s+=`<rect x="${i*d}" y="0" width="${d}" height="26" fill="${i%2?c2:c1}"/><path d="M${i*d},26 a${d/2},12 0 0 0 ${d},0Z" fill="${i%2?c2:c1}"/>`;return s;};
+const stall=(x,y,name,price,c)=>`<g transform="translate(${x},${y})"><rect x="-70" y="-40" width="140" height="80" rx="10" fill="#FFF6E0" stroke="#C08A50" stroke-width="4"/><rect x="-70" y="-40" width="140" height="20" rx="8" fill="${c}"/><text y="10" text-anchor="middle" ${F} font-size="22" fill="#1E2A45">${name}</text><text y="34" text-anchor="middle" ${F} font-size="20" fill="#B72A22">${price}</text></g>`;
+document.getElementById('coverArt').innerHTML=`<rect width="1000" height="300" fill="#FFF0D6"/>${awning(1000,20,'#E2483D','#FFFFFF')}
+  ${stall(90,120,'蚵仔煎','65 元','#E2483D')}${stall(910,120,'割包','55 元','#5FAE49')}
+  <rect y="256" width="1000" height="44" fill="#E9C98A"/>
+  ${shuffle(KEYS).map((k,i)=>pikAt(k,150+i*100,292-(i%2)*6,.5,i%2?'':'wave')).join('')}`;
+document.getElementById('art1').innerHTML=`<rect width="320" height="180" fill="#FFF6E0"/>${awning(320,8,'#E2483D','#FFFFFF')}
+  <text x="150" y="88" text-anchor="middle" ${F} font-size="30" fill="#1E2A45"><tspan fill="#B72A22">32－11</tspan>＋8</text>
+  <text x="150" y="128" text-anchor="middle" ${F} font-size="30" fill="#1E2A45">＝21＋8</text>
+  <text x="150" y="166" text-anchor="middle" ${F} font-size="30" fill="#3F8A2C">＝29</text>
+  ${pikAt('yellow',280,174,.34,'wave')}`;
+document.getElementById('art2').innerHTML=`<rect width="320" height="180" fill="#E8F6EE"/>${awning(320,8,'#3F9CC8','#FFFFFF')}
+  <rect x="34" y="70" width="210" height="56" rx="14" fill="#FFFFFF" stroke="#3F9CC8" stroke-width="3"/>
+  <text x="139" y="108" text-anchor="middle" ${F} font-size="30" fill="#1E2A45">90＋<tspan fill="#B72A22">12×7</tspan></text>
+  <text x="139" y="160" text-anchor="middle" ${F} font-size="20" fill="#2C6F93">先乘除，後加減</text>
+  ${pikAt('blue',280,174,.34,'wave')}`;
+document.getElementById('art3').innerHTML=`<rect width="320" height="180" fill="#FFF0F5"/>
+  ${['A1','B2','C3','D4','E5','F6'].map((t,i)=>`<g transform="translate(${46+(i%3)*80},${48+Math.floor(i/3)*60})"><rect x="-32" y="-22" width="64" height="44" rx="10" fill="${i===4?'#FFE0DC':i<3?'#DFF3E3':'#FFFFFF'}" stroke="${i===4?'#E2483D':i<3?'#3F8A2C':'#9AA6B8'}" stroke-width="3"/><text y="8" text-anchor="middle" ${F} font-size="20" fill="#1E2A45">${t}</text></g>`).join('')}
+  <text x="126" y="166" text-anchor="middle" ${F} font-size="20" fill="#56627C">3□2□1＝0</text>
+  ${pikAt('rock',280,174,.34,'wave')}`;
+document.getElementById('intro').innerHTML=`<svg viewBox="-5 -24 110 178" aria-hidden="true"><g class="pik wave">${pikG('yellow')}</g></svg><p>我是黃皮敏敏！奇奇和妙妙去逛美食展，買了好多小吃。兩個步驟的問題，可以用一個算式記下來。有括號先算括號，再來先乘除、後加減，一起來挑戰吧！</p>`;
+</script>
+<footer class="fan-note" style="text-align:center;font-size:13px;color:#56627c;padding:4px 16px 20px">非官方、粉絲自製教材・僅供學習使用</footer>
+<script src="../../assets/catalog.js?v=1.24.0"></script>
+<script src="../../assets/report.js?v=1.24.0"></script>
+</body>
+</html>

@@ -16,12 +16,17 @@
      sort  分類     item:'名稱'，b:'正確的籃子'，bs:[所有籃子]
      tap   點圖     fig:'圖的名字'，part:'部位代號'，name:'部位名稱'
      place 放位置   fig:'圖的名字'，item:'植物代號'，name:'植物名稱'，zone:'區域代號'
+     num  數字鍵盤  f:[{l:'標籤',a:'答案',u:'單位'}…]（a 可以是 '2.9'、'11/4'、'2 3/4'；分數會出現分子、分母〔和整數〕格子；
+                    小數比數值，0.10 和 0.1 一樣；分數要照答案的寫法〔假分數或帶分數〕）；
+                    pre:{q:'選出正確的算式',o:[正確,錯…],tip}（先選算式，再填答案）；art 同看圖選；
+                    w:[錯的答案…]（小測驗改成單選題用；沒有 w 的不出在小測驗）
      write 生字手寫 c:'要寫的字'，zy:'注音'，full:'完整句子'（q 是把字換成（注音）的句子）；寫完按「對答案」看課本的字，自己按「寫對了」或「再寫一次」（2026-11-29 使用者決定：不自動判斷筆順）
+   分數（數學）：題目、選項裡寫 [3/4]、[2 3/4]，會顯示成上下排的分數（分子在上、分母在下）。
    閱讀題：任何題型加上 read:'文章代號'，題目上方會出現「看文章」按鈕；文章放在 DRILL.READ[代號]={title, parts:[{h:'小標題', p:['段落'…]}]} */
 
 const DRILL=(()=>{
-  const KIND={one:'單選',pic:'看圖選',fill:'填空',odd:'找不同',tf:'是非',multi:'複選',order:'排序',match:'配對',sort:'分類',tap:'點圖',place:'放位置',write:'寫國字'};
-  const HOW={one:'選一個答案',pic:'看圖，選一個答案',fill:'選出空格裡的詞',odd:'找出不一樣的那一個',tf:'這句話對不對？',multi:'選出所有對的，再按「好了」',order:'依照順序一個一個點',match:'先點上面的名字，再點下面的說明',sort:'放進正確的籃子（點下面或舞台上的籃子）',tap:'點舞台上的圖',place:'點水池裡的位置',write:'看注音，在格子裡寫出國字'};
+  const KIND={one:'單選',pic:'看圖選',fill:'填空',odd:'找不同',tf:'是非',multi:'複選',order:'排序',match:'配對',sort:'分類',tap:'點圖',place:'放位置',write:'寫國字',num:'填答案'};
+  const HOW={one:'選一個答案',pic:'看圖，選一個答案',fill:'選出空格裡的詞',odd:'找出不一樣的那一個',tf:'這句話對不對？',multi:'選出所有對的，再按「好了」',order:'依照順序一個一個點',match:'先點上面的名字，再點下面的說明',sort:'放進正確的籃子（點下面或舞台上的籃子）',tap:'點舞台上的圖',place:'點水池裡的位置',write:'看注音，在格子裡寫出國字',num:'用紙筆算一算，再用數字鍵盤填答案'};
   const ART={},FIG={},READ={};          /* 單元自己的圖：ART 看圖題（約 300×200，中心 0,0）；FIG 點圖、放位置用的整個舞台 */
   let BG=()=>'<rect width="800" height="450" fill="#CBEAFF"/>';
   let onProg=null;              /* 練習場：點右上角題號時打開「選題」 */
@@ -52,6 +57,42 @@ const DRILL=(()=>{
     const L=wrap(text,maxW,px);
     return {h:L.length*px*lh,svg:`<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}" style="font-size:${px}px">${L.map((l,i)=>`<tspan x="${x}" dy="${i?px*lh:px}">${esc(l)}</tspan>`).join('')}</text>`};
   }
+  /* ---------- 分數：[3/4]、[2 3/4] 顯示成上下排 ---------- */
+  const FR=/\[(?:(\d+) )?(\d+)\/(\d+)\]/g;
+  const hasFr=t=>/\[(?:\d+ )?\d+\/\d+\]/.test(String(t));
+  /* HTML（按鈕、清單）：先 esc 再換分數 */
+  const fh=t=>hasFr(t)?`<span class="frl">${esc(t).replace(FR,(_,w,n,d)=>`<span class="frac">${w?`<b>${w}</b>`:''}<span class="fr"><i>${n}</i><i>${d}</i></span></span>`)}</span>`:esc(t);
+  /* 純文字（朗讀、清單裡的簡短顯示）：[2 3/4] → 2又4分之3 */
+  const frSay=t=>String(t).replace(FR,(_,w,n,d)=>`${w?w+'又':''}${d}分之${n}`);
+  /* SVG：有分數的句子，一個字一個字排，分數佔一格；會自動換行 */
+  function richBlock(text,x,y,maxW,px,anchor='middle'){
+    const toks=[];let m,last=0,str=String(text);FR.lastIndex=0;
+    while((m=FR.exec(str))){[...str.slice(last,m.index)].forEach(c=>toks.push({c,w:tw(c,px)}));
+      const fp=px*.82,fw=Math.max(tw(m[2],fp),tw(m[3],fp))+8,ww=m[1]?tw(m[1],px)+2:0;toks.push({f:[m[1],m[2],m[3]],w:ww+fw,ww,fw,fp});last=FR.lastIndex;}
+    [...str.slice(last)].forEach(c=>toks.push({c,w:tw(c,px)}));
+    const lines=[];let line=[],w=0;
+    toks.forEach(t=>{if(t.c==='\n'){lines.push(line);line=[];w=0;return;}
+      if(w+t.w>maxW&&line.length){if(t.c&&NOHEAD.includes(t.c)){line.push(t);lines.push(line);line=[];w=0;return;}lines.push(line);line=[];w=0;}
+      line.push(t);w+=t.w;});
+    if(line.length)lines.push(line);
+    let svg='',yy=y;
+    lines.forEach(L=>{
+      const lw=L.reduce((a,t)=>a+t.w,0),hasF=L.some(t=>t.f),lh=hasF?px*2.25:px*1.35,base=yy+(hasF?px*1.45:px);
+      let xx=anchor==='middle'?x-lw/2:x,run='',rx=xx;
+      const flush=()=>{if(run)svg+=`<text class="dq-t" x="${rx.toFixed(1)}" y="${base.toFixed(1)}" style="font-size:${px}px">${esc(run)}</text>`;run='';};
+      L.forEach(t=>{
+        if(t.f){flush();const [wn,n,d]=t.f;
+          if(wn)svg+=`<text class="dq-t" x="${xx.toFixed(1)}" y="${base.toFixed(1)}" style="font-size:${px}px">${wn}</text>`;
+          const cx=xx+t.ww+t.fw/2;
+          svg+=`<text class="dq-t" x="${cx.toFixed(1)}" y="${(base-px*.5).toFixed(1)}" text-anchor="middle" style="font-size:${t.fp}px">${n}</text><path d="M${(cx-t.fw/2+2).toFixed(1)},${(base-px*.32).toFixed(1)} H${(cx+t.fw/2-2).toFixed(1)}" stroke="#1E2A45" stroke-width="${Math.max(2,px/12).toFixed(1)}" stroke-linecap="round"/><text class="dq-t" x="${cx.toFixed(1)}" y="${(base+px*.5).toFixed(1)}" text-anchor="middle" style="font-size:${t.fp}px">${d}</text>`;
+          xx+=t.w;rx=xx;}
+        else{if(!run)rx=xx;run+=t.c;xx+=t.w;}
+      });
+      flush();yy+=lh;
+    });
+    return {h:yy-y,svg};
+  }
+  const qBlock=(text,x,y,maxW,px,cls,anchor)=>hasFr(text)?richBlock(text,x,y,maxW,px,anchor):textBlock(text,x,y,maxW,px,cls,anchor);
   /* 頁碼可以帶書名：'課98' → 課本、'習70' → 習作（同一個單元兩本書都用時）；沒帶就用 BOOK */
   const whichBook=p=>{const m=String(p).match(/^(課|習)(.+)$/);return m?[m[1]==='課'?'課本':'習作',m[2]]:[BOOK,String(p)];};
   function bookPill(pages,x=12,y=12){
@@ -87,8 +128,8 @@ const DRILL=(()=>{
     let s=BG()+`<rect x="24" y="60" width="752" height="374" rx="26" class="dq-board"/>`;
     let y=84;
     const big=!artSvg&&!body;
-    const tb=textBlock(it.q+(it.k==='multi'?'（複選）':''),400,y,big?640:700,big?36:28);
-    if(big){const ty=60+(374-tb.h)/2-10;s+=textBlock(it.q+(it.k==='multi'?'（複選）':''),400,ty,640,36).svg;}
+    const tb=qBlock(it.q+(it.k==='multi'?'（複選）':''),400,y,big?640:700,big?36:28);
+    if(big){const ty=60+(374-tb.h)/2-10;s+=qBlock(it.q+(it.k==='multi'?'（複選）':''),400,ty,640,36).svg;}
     else s+=tb.svg;
     y+=tb.h+10;
     if(artSvg){
@@ -114,7 +155,7 @@ const DRILL=(()=>{
     let t=it.q;
     if(it.k==='tf')t+='。對，還是不對？';
     else if(opts&&opts.length)t+='。'+opts.join('，');
-    return t.replace(/（　）/g,'，空格，');
+    return frSay(t).replace(/（　）/g,'，空格，');
   }
 
   /* ---------- 看文章：閱讀題的文章，跳出來看，看完關掉繼續作答 ---------- */
@@ -154,7 +195,7 @@ const DRILL=(()=>{
     if(['one','pic','fill','odd'].includes(it.k)){
       opts=shuffle(it.o.slice());
       stage.innerHTML=board(it,{prog:o.prog,artSvg:it.art&&ART[it.art]?ART[it.art]():''});
-      box.innerHTML=panelHead(it)+`<div class="answers stack">${opts.map(t=>`<button class="ans" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+      box.innerHTML=panelHead(it)+`<div class="answers stack${opts.every(t=>String(t).length<=12)?' dq-short':''}">${opts.map(t=>`<button class="ans" data-t="${esc(t)}">${fh(t)}</button>`).join('')}</div>`;
       box.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{
         if(b.dataset.t===it.o[0]){b.classList.add('right');finish();}
         else{b.disabled=true;miss(b);}
@@ -171,7 +212,7 @@ const DRILL=(()=>{
     else if(it.k==='multi'){
       opts=shuffle(it.o.concat(it.x));
       stage.innerHTML=board(it,{prog:o.prog});
-      box.innerHTML=panelHead(it)+`<div class="answers two">${opts.map(t=>`<button class="ans tog" data-t="${esc(t)}"><span class="dq-box"></span>${esc(t)}</button>`).join('')}</div><button class="primary-btn wide dq-ok">好了</button>`;
+      box.innerHTML=panelHead(it)+`<div class="answers two">${opts.map(t=>`<button class="ans tog" data-t="${esc(t)}"><span class="dq-box"></span>${fh(t)}</button>`).join('')}</div><button class="primary-btn wide dq-ok">好了</button>`;
       box.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{b.classList.toggle('on');sfx.pop();});
       box.querySelector('.dq-ok').onclick=()=>{
         const on=[...box.querySelectorAll('.tog.on')];
@@ -196,7 +237,7 @@ const DRILL=(()=>{
         return s;}});};
       drawO();
       opts=shuffle(it.o.slice());
-      box.innerHTML=panelHead(it)+`<div class="answers stack">${opts.map(t=>`<button class="ans dq-left" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+      box.innerHTML=panelHead(it)+`<div class="answers stack">${opts.map(t=>`<button class="ans dq-left" data-t="${esc(t)}">${fh(t)}</button>`).join('')}</div>`;
       box.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{
         if(b.dataset.t===it.o[got.length]){got.push(b.dataset.t);b.disabled=true;b.classList.add('right');b.insertAdjacentHTML('afterbegin',`<span class="dq-badge">${got.length}</span>`);drawO();
           if(got.length===it.o.length)finish();else sfx.click();}
@@ -288,6 +329,55 @@ const DRILL=(()=>{
       };
       writing();
     }
+    else if(it.k==='num'){
+      /* 數字鍵盤：每個答案拆成格子（分數 → 整數、分子、分母），點格子換位置 */
+      const slots=[],groups=it.f.map(f=>{
+        const a=String(f.a).trim(),m=a.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);
+        const g={f,frac:!!m,ids:[]};
+        const add=(a2,kind)=>{g.ids.push(slots.length);slots.push({a:a2,kind,v:'',st:''});};
+        if(m){if(m[1]!=null)add(m[1],'w');add(m[2],'n');add(m[3],'d');}else add(a,'x');
+        return g;});
+      let at=0,phase=it.pre?'pre':'num';
+      stage.innerHTML=board(it,{prog:o.prog,artSvg:it.art&&ART[it.art]?ART[it.art]():''});
+      const same=(v,a)=>{if(v==='')return false;if(/^\d*\.?\d+$/.test(a)&&/^\d*\.?\d+$/.test(v))return Math.abs(parseFloat(v)-parseFloat(a))<1e-9;return v===a;};
+      const slotBtn=k=>{const x=slots[k];return `<button class="dq-slot ${x.kind} ${k===at&&phase==='num'?'on':''} ${x.st}" data-s="${k}">${esc(x.v)||'&nbsp;'}</button>`;};
+      const drawN=()=>{
+        const pre=it.pre?`<p class="picked"><span class="ok-dot"></span>${fh(it.pre.o[0])}</p>`:'';
+        box.innerHTML=panelHead(it)+pre+`<div class="dq-flds">${groups.map(g=>`<div class="dq-fld">${g.f.l?`<span class="fl">${esc(g.f.l)}</span>`:''}${g.frac?`${g.ids.length===3?slotBtn(g.ids[0]):''}<span class="dq-frac">${slotBtn(g.ids[g.ids.length-2])}<i></i>${slotBtn(g.ids[g.ids.length-1])}</span>`:slotBtn(g.ids[0])}${g.f.u?`<span class="fu">${esc(g.f.u)}</span>`:''}</div>`).join('')}</div>`
+          +(phase==='done'?'':`<div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button class="key" data-n="${n}">${n}</button>`).join('')}<button class="key" data-n="." aria-label="小數點">.</button><button class="key del" data-n="del" aria-label="刪除">⌫</button><button class="key go" data-n="go">對答案</button></div>`);
+        bindSay();
+      };
+      const drawPre=()=>{
+        opts=shuffle(it.pre.o.slice());
+        box.innerHTML=panelHead(it)+`<p class="q-prompt">${esc(it.pre.q||'選出正確的算式')}</p><div class="answers exprs">${opts.map(t=>`<button class="ans" data-t="${esc(t)}">${fh(t)}</button>`).join('')}</div>`;
+        bindSay();
+        box.querySelectorAll('.ans').forEach(b=>b.onclick=()=>{
+          if(b.dataset.t===it.pre.o[0]){b.classList.add('right');sfx.good();phase='num';const t='算式對了！用紙筆算一算，再填答案。';setDialog('yellow',t);say(t);setTimeout(drawN,450);}
+          else{b.disabled=true;first=false;sfx.bad();b.classList.add('wrong');restart(b,'wrong');const t=bookTip(it.p,it.pre.tip||it.tip);setDialog('red',t);say(t);}
+        });
+      };
+      box.onclick=e=>{
+        if(phase!=='num')return;
+        const b=e.target.closest('button');if(!b||b.disabled)return;
+        if(b.dataset.s!=null){at=+b.dataset.s;sfx.click();drawN();return;}
+        const n=b.dataset.n;if(n==null)return;
+        const x=slots[at];
+        if(n==='del'){x.v=x.v.slice(0,-1);x.st='';drawN();return;}
+        if(n==='go'){
+          const empty=slots.findIndex(z=>z.v==='');
+          if(empty>=0){at=empty;drawN();const t='還有格子沒有填喔！';setDialog('ice',t);say(t);return;}
+          const bad=slots.map(z=>!same(z.v,z.a));
+          slots.forEach((z,k)=>z.st=bad[k]?'bad':'good');
+          if(!bad.includes(true)){phase='done';drawN();finish(it.ex);return;}
+          at=bad.indexOf(true);drawN();miss(null);return;
+        }
+        if(n==='.'&&(x.kind!=='x'||x.v.includes('.')))return;
+        if(x.v.length>=8)return;
+        x.v=(x.v==='0'&&n!=='.'?'':x.v)+(n==='.'&&x.v===''?'0':'')+n;x.st='';
+        drawN();
+      };
+      if(phase==='pre')drawPre();else drawN();
+    }
     else if(it.k==='tap'){
       const fig=FIG[it.fig];
       stage.innerHTML=BG()+fig.svg()+banner(it.q)+bookPill(it.p)+progPill(o.prog);
@@ -354,6 +444,11 @@ const DRILL=(()=>{
     return f&&f.mini?`<div class="qpic dq-qpic"><svg viewBox="${f.mini.vb}" aria-hidden="true">${f.mini.svg(it.part)}</svg></div>`:'';
   }
   function toQuiz(it){
+    const q0=toQuiz0(it);
+    if(q0&&hasFr(JSON.stringify([it.q,it.o||'',it.f||'',it.w||'']))){q0.q=fh(q0.q);if(q0.opts)q0.opts=q0.opts.map(fh);}
+    return q0;
+  }
+  function toQuiz0(it){
     const ex=it.ex||`${it.tip}。`,page=it.p;
     const base={ex,page};
     const pic=it.art&&ART[it.art]?`<div class="qpic dq-qpic"><svg viewBox="-160 -105 320 210" aria-hidden="true">${ART[it.art]()}</svg></div>`:'';
@@ -365,12 +460,13 @@ const DRILL=(()=>{
       case 'match':{const pr=pick(it.pairs),others=shuffle(it.pairs.filter(p=>p!==pr).map(p=>p[1])).slice(0,3);return {...base,type:'single',q:`${it.q}：「${pr[0]}」配哪一個？`,opts:[pr[1],...others],a:0};}
       case 'sort':return {...base,type:'single',q:it.q,opts:[it.b,...it.bs.filter(b=>b!==it.b)],a:0};
       case 'tap':{const f=FIG[it.fig],others=shuffle(f.parts.filter(p=>p.k!==it.part).map(p=>p.n)).slice(0,3);return {...base,type:'single',q:f.quizQ||'圖中圈起來的是哪一個部位？',opts:[it.name,...others],a:0,pic:figMini(it)};}
+      case 'num':{if(!it.w)return null;const ans=it.f.map(f=>(f.l?f.l+' ':'')+(/\//.test(f.a)?`[${f.a}]`:f.a)+(f.u?' '+f.u:'')).join('，');return {...base,type:'single',q:it.q,opts:[ans,...it.w],a:0,pic};}
       case 'place':{const f=FIG[it.fig],z=f.zones.find(z=>z.k===it.zone),others=f.zones.filter(x=>x.k!==it.zone).map(x=>x.d);return {...base,type:'single',q:`${it.name}長在水池的哪裡？`,opts:[z.d,...others],a:0};}
     }
   }
   /* 從每一關輪流抽，湊滿 n 題 */
   function quiz(groups,n=10){
-    const pools=shuffle(groups.map(g=>shuffle(g.slice())));
+    const pools=shuffle(groups.map(g=>shuffle(g.filter(it=>it.k!=='num'||it.w))));
     const out=[];let k=0;
     while(out.length<n&&pools.some(p=>p.length)){const p=pools[k%pools.length];if(p.length)out.push(p.pop());k++;}
     return shuffle(out).map(toQuiz);
@@ -401,7 +497,7 @@ const DRILL=(()=>{
       onProg=null;
       setProg('點一題，從那一題開始');
       setDialog('blue','這裡照順序列出每一題。點一題，就從那一題開始照順序練；題號（例如 A3）可以用來回報問題。');
-      controls.innerHTML=`<div class="controls qbox"><p class="q-prompt">${esc(set.name)}（${all.length} 題）</p><ol class="dq-all">${all.map((it,k)=>`<li><button class="dq-pick" data-k="${k}"><b>${esc(it.id)}</b><span class="t">${esc(it.q)}</span><small>${esc(KIND[it.k])}・${esc(whichBook(it.p).join(' p.'))}</small></button></li>`).join('')}</ol></div><div class="dq-actions"><button class="ghost-btn wide" id="dqBack">回到選範圍</button></div>`;
+      controls.innerHTML=`<div class="controls qbox"><p class="q-prompt">${esc(set.name)}（${all.length} 題）</p><ol class="dq-all">${all.map((it,k)=>`<li><button class="dq-pick" data-k="${k}"><b>${esc(it.id)}</b><span class="t">${fh(it.q)}</span><small>${esc(KIND[it.k])}・${esc(whichBook(it.p).join(' p.'))}</small></button></li>`).join('')}</ol></div><div class="dq-actions"><button class="ghost-btn wide" id="dqBack">回到選範圍</button></div>`;
       controls.querySelectorAll('.dq-pick').forEach(b=>b.onclick=()=>{unlockAudio();begin(all.slice(),true,+b.dataset.k);});
       $('#dqBack').onclick=()=>{unlockAudio();startScreen();};
     };
@@ -451,7 +547,7 @@ const DRILL=(()=>{
       setDialog('yellow',msg);say(`第一次就答對 ${ok} 題。${msg}`);sfx.win();
       setProg(`練完一輪了！`,`${ok}/${tot}`);
       const W=[...new Map(wrongs.map(w=>[w.id,w])).values()];
-      controls.innerHTML=`${W.length?`<div class="controls qbox"><p class="q-prompt">要再看一次的題目</p><ul class="dq-wlist">${W.map(w=>`<li><span class="book-pg">${esc(w.id)}・${esc(whichBook(w.p).join(' p.'))}</span>${esc(w.q)}</li>`).join('')}</ul></div>`:''}
+      controls.innerHTML=`${W.length?`<div class="controls qbox"><p class="q-prompt">要再看一次的題目</p><ul class="dq-wlist">${W.map(w=>`<li><span class="book-pg">${esc(w.id)}・${esc(whichBook(w.p).join(' p.'))}</span>${fh(w.q)}</li>`).join('')}</ul></div>`:''}
         <div class="dq-actions">${W.length?`<button class="primary-btn wide" id="dqRedo">錯的再練一次（${W.length} 題）</button>`:''}<button class="${W.length?'ghost-btn':'primary-btn'} wide" id="dqAgain">${inOrder==='all'?'回到選範圍':inOrder?'回到題目清單':'再玩一輪'}</button><button class="ghost-btn wide" id="dqRange">換範圍</button></div>`;
       const rd=$('#dqRedo');if(rd)rd.onclick=()=>{unlockAudio();begin(shuffle(W.slice()));};
       $('#dqAgain').onclick=()=>{unlockAudio();inOrder==='all'?startScreen():inOrder?listScreen():begin(draw(sets[range].items,Math.min(n,sets[range].items.length)));};
@@ -460,5 +556,5 @@ const DRILL=(()=>{
     startScreen();
   }
 
-  return {get current(){return current},ART,FIG,READ,openRead,KIND,setBG:f=>{BG=f},setBook:b=>{BOOK=b},bg:()=>BG(),wrap,tw,esc,textBlock,bookPill,bookTip,draw,ask,level,toQuiz,quiz,practice,setProg};
+  return {get current(){return current},ART,FIG,READ,openRead,KIND,setBG:f=>{BG=f},setBook:b=>{BOOK=b},bg:()=>BG(),wrap,tw,esc,textBlock,richBlock,qBlock,fh,frSay,hasFr,bookPill,bookTip,draw,ask,level,toQuiz,quiz,practice,setProg};
 })();

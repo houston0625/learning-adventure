@@ -96,3 +96,40 @@
 .dq-j.ok{background:#DFF3E3;border-color:#2F9E44;color:#1E6B30}
 .dq-j.bad{background:#FDE4E1;border-color:#E2483D;color:#A8281F}
 .dq-j.on{outline:3px solid #3f9cc8;outline-offset:1px}
+
+/* 數字鍵盤題（num）：答案格、分數格、鍵盤（數學） */
+.dq-flds{display:flex;flex-wrap:wrap;gap:8px}
+.dq-fld{flex:1 1 auto;display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:4px 10px;min-height:56px}
+.dq-fld .fl,.dq-fld .fu{font-size:16px;font-weight:700;color:var(--ink-soft);flex:none}
+.dq-slot{min-width:64px;flex:1;min-height:46px;border:3px solid var(--line);border-radius:12px;background:#fff;font:700 26px var(--f-display);font-variant-numeric:tabular-nums;color:var(--ink);padding:0 8px}
+.dq-slot.w{flex:0 0 auto;min-width:52px}
+.dq-frac{display:inline-flex;flex-direction:column;align-items:stretch;gap:3px;flex:none}
+.dq-frac .dq-slot{min-height:38px;min-width:58px;font-size:22px}
+.dq-frac i{display:block;height:3px;background:var(--ink);border-radius:2px}
+.dq-slot.on{border-color:var(--frost);background:#e3f3fb}
+.dq-slot.good{border-color:var(--good);background:var(--good-soft)}
+.dq-slot.bad{border-color:var(--bad);background:var(--bad-soft)}
+.dq-slot.bad.on{box-shadow:0 0 0 3px #bfe3f3}
+.dq-slot:disabled{cursor:default}
+.dq .pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dq .key{min-height:48px;border-radius:12px;border:2px solid var(--line);background:#f7faf5;font:700 24px var(--f-display);padding:0;color:var(--ink)}
+.dq .key:active{transform:scale(.95);background:var(--leaf-soft)}
+.dq .key.go{grid-column:span 2;background:var(--leaf);border-color:var(--leaf);color:#fff;font:700 19px var(--f-body)}
+.dq .answers.exprs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dq .answers.exprs .ans{font:600 22px var(--f-display);font-variant-numeric:tabular-nums;min-height:58px}
+.dq .picked{margin:0;display:flex;align-items:center;gap:10px;background:var(--good-soft);border:2px solid var(--good);border-radius:14px;padding:8px 12px;font:600 21px var(--f-display);font-variant-numeric:tabular-nums}
+.dq .ok-dot{width:22px;height:22px;border-radius:50%;background:var(--good);position:relative;flex:none}
+.dq .ok-dot::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+
+/* 分數：[2 3/4] → 上下排（按鈕、清單、測驗） */
+.frac{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;font-family:var(--f-display);font-variant-numeric:tabular-nums}
+.frac>b{font-weight:inherit}
+.fr{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font-size:.82em;margin:0 2px}
+.fr i{font-style:normal;padding:0 3px}
+.fr i:first-child{border-bottom:2px solid currentColor}
+/* 短的選項排兩欄 */
+.answers.stack.dq-short{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.answers.stack.dq-short .ans{justify-content:center;font-family:var(--f-display);font-size:22px}
+
+/* 分數和單位排在同一行（按鈕是直的 flex） */
+.ans .frl,.opt .frl{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:4px}

@@ -1,6 +1,6 @@
 /* 皮皮學習樂園：數學科課程頁的共用樣式（搭配 core.css） */
 /* 數學不朗讀：拿掉「聲音」設定、再聽一次、測驗的喇叭、朗讀筆記 */
-#voiceBtn,#replayBtn,.qhead .icon-btn,#readNotes,#readRes{display:none!important}
+#voiceBtn,#replayBtn,.qhead .icon-btn,#readNotes,#readRes,.dq-say{display:none!important}
 
 /* 左欄：題目卡在上，舞台在下 */
 .stage-col{display:flex;flex-direction:column;gap:12px;min-width:0}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-title" content="小數">
+<title>小數</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css?v=1.24.0">
+<style>
+/* Layout: cover band, host speech, two lesson cards + practice card (3 → 1 columns), parent tips */
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.l1 .tag{background:#fff3c4;color:#8a6400}
+.l2 .tag{background:#e2f5fd;color:#2c6f93}
+.l3 .tag{background:#e3f6df;color:#2b6a28}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="導覽">
+    <a href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="currentColor"/></svg>回大廳</a>
+    <a class="ghost" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>數學</a>
+    <span class="crumb">皮皮學習樂園 › 數學 › 第七單元</span>
+  </nav>
+
+  <header class="cover">
+    <svg id="coverArt" viewBox="0 0 1000 300" role="img" aria-label="小數封面：百格板、定位板和八位皮皮"></svg>
+    <div class="cover-text"><div class="unit">數學四上・第七單元</div><h1>小數</h1></div>
+  </header>
+
+  <section class="intro" id="intro"></section>
+
+  <main class="cards">
+    <a class="card l1" href="lesson-7-1.html">
+      <svg class="art" id="art1" viewBox="0 0 320 180" aria-hidden="true"></svg>
+      <div class="body">
+        <span class="tag">第 1 課</span>
+        <h2>認識二位小數</h2>
+        <ul><li>百格板：1 格是 0.01</li><li>定位板：個位、十分位、百分位</li><li>拼出小數、小數的讀法</li></ul>
+        <div class="meta"><span>6 關</span><span>小測驗 10 題</span><span>課本 p.86～90</span></div>
+        <span class="go">開始<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+      </div>
+    </a>
+    <a class="card l2" href="lesson-7-2.html">
+      <svg class="art" id="art2" viewBox="0 0 320 180" aria-hidden="true"></svg>
+      <div class="body">
+        <span class="tag">第 2 課</span>
+        <h2>長度、比大小與小數加減</h2>
+        <ul><li>1 公分＝0.01 公尺</li><li>從最高位開始比大小</li><li>直式加減：小數點對齊</li></ul>
+        <div class="meta"><span>6 關＋加分</span><span>小測驗 10 題</span><span>課本 p.91～98</span></div>
+        <span class="go">開始<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+      </div>
+    </a>
+    <a class="card l3" href="practice.html">
+      <svg class="art" id="art3" viewBox="0 0 320 180" aria-hidden="true"></svg>
+      <div class="body">
+        <span class="tag">練習場</span>
+        <h2>小數練習場</h2>
+        <ul><li>整個單元的題目，題號固定</li><li>隨機 15 題或全部題目</li><li>加分題：動動腦</li></ul>
+        <div class="meta"><span>74 題＋加分 4 題</span><span>課本 p.85～98</span></div>
+        <span class="go">開始<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+      </div>
+    </a>
+  </main>
+
+  <section class="tips">
+    <h3>給爸爸媽媽</h3>
+    <ol>
+      <li>第 1 課用百格板、定位板和圖卡（1、0.1、0.01）認識二位小數；第 2 課是公分和公尺的換算、比大小、直式加減。</li>
+      <li>數學課不朗讀，題目讓孩子自己讀。要計算的題目請準備紙筆，算完用畫面上的數字鍵盤填答案（0.10 和 0.1 都算對）。</li>
+      <li>練習場的題目是固定數字、題號固定（A1、B3…），和課本的做做看、練習百分百一樣；答錯時會提示翻到課本第幾頁。</li>
+      <li>每一關都可以直接點上方的關卡跳過去；最後的小測驗每次重新出題，可以一直挑戰。</li>
+    </ol>
+  </section>
+</div>
+
+<script src="../../assets/pikmin.js?v=1.24.0"></script>
+<script>
+const {pikG,pikAt,shuffle,KEYS}=Pik;
+/* 百格板：左上 (x,y)、邊長 s、塗 n 格（一直行一直行由上往下） */
+const grid=(x,y,s,n,c='#6AAEE6')=>{let g='';const w=s/10;for(let i=0;i<100;i++)g+=`<rect x="${x+Math.floor(i/10)*w}" y="${y+(i%10)*w}" width="${w}" height="${w}" fill="${i<n?c:'#FFFFFF'}" stroke="#9AA6BC" stroke-width=".8"/>`;return g+`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="none" stroke="#56627C" stroke-width="2.5"/>`};
+const num=(x,y,t,px,c='#1E2A45')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${px}" fill="${c}">${t}</text>`;
+const board=(x,y,d)=>{const h=['個位','十分位','百分位'];let s=`<rect x="${x}" y="${y}" width="210" height="110" rx="8" fill="#FFFFFF" stroke="#56627C" stroke-width="2.5"/><path d="M${x},${y+40} H${x+210} M${x+70},${y} V${y+110} M${x+140},${y} V${y+110}" stroke="#56627C" stroke-width="2"/><circle cx="${x+70}" cy="${y+96}" r="5" fill="#1E2A45"/>`;h.forEach((t,i)=>{s+=`<text x="${x+35+i*70}" y="${y+27}" text-anchor="middle" font-size="17" font-weight="700" fill="#56627C">${t}</text>`+num(x+35+i*70,y+96,d[i],44)});return s;};
+document.getElementById('coverArt').innerHTML=`<rect width="1000" height="300" fill="#EAF3FF"/>
+  ${grid(60,26,160,32)}${num(268,120,'0.32',40,'#2C6F93')}${board(740,22,['0','3','2'])}
+  <g transform="translate(750,146)"><rect width="190" height="54" rx="10" fill="#FBE3A8" stroke="#B5852A" stroke-width="2"/>${Array.from({length:20},(_,i)=>`<path d="M${5+i*9},0 V${i%5?10:18}" stroke="#6B4A12" stroke-width="1.5"/>`).join('')}<text x="95" y="44" text-anchor="middle" font-size="17" font-weight="700" fill="#6B4A12">1 公分＝0.01 公尺</text></g>
+  <rect y="256" width="1000" height="44" fill="#D7E6F7"/>
+  ${shuffle(KEYS).map((k,i)=>pikAt(k,150+i*100,292-(i%2)*6,.5,i%2?'':'wave')).join('')}`;
+document.getElementById('art1').innerHTML=`<rect width="320" height="180" fill="#EAF3FF"/>${grid(24,22,136,7)}${num(240,80,'7 格',30)}${num(240,130,'0.07',40,'#2C6F93')}`;
+document.getElementById('art2').innerHTML=`<rect width="320" height="180" fill="#EEF8E8"/>
+  ${num(160,38,'1.5 ＜ 1.52',28)}
+  <g transform="translate(80,44)">${num(70,32,'2.0 2',34)}${num(20,74,'+',30)}${num(70,74,'0.8 8',34)}<path d="M0,86 H140" stroke="#1E2A45" stroke-width="3"/>${num(70,122,'2.9 0',34,'#2B8A3E')}</g>`;
+document.getElementById('art3').innerHTML=`<rect width="320" height="180" fill="#E6F4FB"/>
+  <rect x="40" y="30" width="240" height="120" rx="18" fill="#FFFFFF" stroke="#9FD3EA" stroke-width="3"/>
+  ${num(160,80,'0.94 → 0.95 → ？',26)}
+  ${['1','2','3','4','5','6','7','8','9','0'].map((n,i)=>`<rect x="${58+i*21}" y="100" width="18" height="30" rx="5" fill="#F7FAF5" stroke="#C9D3E3"/>${num(67+i*21,121,n,15)}`).join('')}
+  ${pikAt('ice',290,176,.32,'wave')}`;
+document.getElementById('intro').innerHTML=`<svg viewBox="-5 -24 110 178" aria-hidden="true"><g class="pik wave">${pikG('yellow')}</g></svg><p>我是黃皮敏敏！一張色紙平分成 100 份，1 份是多少張？跟我一起認識二位小數，再學小數怎麼比大小、怎麼加減！</p>`;
+</script>
+<footer class="fan-note" style="text-align:center;font-size:13px;color:#56627c;padding:4px 16px 20px">非官方、粉絲自製教材・僅供學習使用</footer>
+<script src="../../assets/catalog.js?v=1.24.0"></script>
+<script src="../../assets/report.js?v=1.24.0"></script>
+</body>
+</html>

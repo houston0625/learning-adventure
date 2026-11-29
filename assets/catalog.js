@@ -105,6 +105,31 @@ window.CATALOG = [
       ] },
       { name: '第五單元 公里', dir: 'unit-5', lessons: [
         { name: '5-1 公里', file: 'lesson-5-1.html' }
+      ] },
+      { name: '第六單元 三角形', dir: 'unit-6', lessons: [
+        { name: '6-1 認識與分類三角形', file: 'lesson-6-1.html' },
+        { name: '6-2 畫三角形與全等三角形', file: 'lesson-6-2.html' },
+        { name: '第六單元 練習場', file: 'practice.html' }
+      ] },
+      { name: '第七單元 小數', dir: 'unit-7', lessons: [
+        { name: '7-1 認識二位小數', file: 'lesson-7-1.html' },
+        { name: '7-2 長度、比大小與小數加減', file: 'lesson-7-2.html' },
+        { name: '第七單元 練習場', file: 'practice.html' }
+      ] },
+      { name: '第八單元 整數四則計算', dir: 'unit-8', lessons: [
+        { name: '8-1 兩步驟的併式', file: 'lesson-8-1.html' },
+        { name: '8-2 併式與四則混合', file: 'lesson-8-2.html' },
+        { name: '第八單元 練習場', file: 'practice.html' }
+      ] },
+      { name: '第九單元 分數', dir: 'unit-9', lessons: [
+        { name: '9-1 認識與互換分數', file: 'lesson-9-1.html' },
+        { name: '9-2 分數的加減與整數倍', file: 'lesson-9-2.html' },
+        { name: '第九單元 練習場', file: 'practice.html' }
+      ] },
+      { name: '第十單元 統計圖', dir: 'unit-10', lessons: [
+        { name: '10-1 圖像統計圖與長條圖', file: 'lesson-10-1.html' },
+        { name: '10-2 折線圖與複雜的統計圖', file: 'lesson-10-2.html' },
+        { name: '第十單元 練習場', file: 'practice.html' }
       ] }
     ]
   },
