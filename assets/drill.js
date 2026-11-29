@@ -24,6 +24,8 @@ const DRILL=(()=>{
   const HOW={one:'選一個答案',pic:'看圖，選一個答案',fill:'選出空格裡的詞',odd:'找出不一樣的那一個',tf:'這句話對不對？',multi:'選出所有對的，再按「好了」',order:'依照順序一個一個點',match:'先點上面的名字，再點下面的說明',sort:'放進正確的籃子（點下面或舞台上的籃子）',tap:'點舞台上的圖',place:'點水池裡的位置',write:'看注音，在格子裡寫出國字'};
   const ART={},FIG={},READ={};          /* 單元自己的圖：ART 看圖題（約 300×200，中心 0,0）；FIG 點圖、放位置用的整個舞台 */
   let BG=()=>'<rect width="800" height="450" fill="#CBEAFF"/>';
+  let onProg=null;              /* 練習場：點右上角題號時打開「選題」 */
+  document.addEventListener('click',e=>{if(onProg&&e.target.closest&&e.target.closest('.dq-progpill')){e.stopPropagation();onProg();}},true);
   let BOOK='課本';              /* 答錯時要翻的書：預設「課本」，國語習作練習用 setBook('習作') */
 
   /* ---------- 小工具 ---------- */
@@ -59,7 +61,7 @@ const DRILL=(()=>{
   function progPill(t){
     if(!t)return '';
     const w=Math.round(tw(t,18)+30);
-    return `<g transform="translate(${788-w},12)"><rect width="${w}" height="38" rx="19" fill="#FFFFFF" fill-opacity=".95" stroke="#9FD3EA" stroke-width="2"/><text x="${w/2}" y="26" text-anchor="middle" class="dq-prog">${esc(t)}</text></g>`;
+    return `<g class="dq-progpill${onProg?' hit':''}" transform="translate(${788-w},12)"><rect width="${w}" height="38" rx="19" fill="#FFFFFF" fill-opacity=".95" stroke="#9FD3EA" stroke-width="2"/><text x="${w/2}" y="26" text-anchor="middle" class="dq-prog">${esc(t)}</text></g>`;
   }
   const bookTip=(p,tip)=>{const [bk,pg]=whichBook(p);return `翻到${bk}第 ${pg} 頁，${tip}。`;};
   const CHEER=['答對了！','好厲害！','沒錯！','答對了，很棒！','完全正確！'];
@@ -376,16 +378,17 @@ const DRILL=(()=>{
 
   /* ---------- 練習場：選範圍 → 一輪 n 題 → 看成績、錯的再練 ---------- */
   function practice({sets,n=15,title='練習場',bgArt}){
-    let range=null,round=[],i=0,first=[],wrongs=[];
+    let range=null,round=[],i=0;
     const crew=()=>crewRow(120,680,446,.42);
     const startScreen=()=>{
       stage.onclick=null;
       stage.innerHTML=(bgArt||BG)()+`<rect x="120" y="80" width="560" height="200" rx="30" class="dq-board"/><text x="400" y="160" text-anchor="middle" class="dq-t" style="font-size:40px">${esc(title)}</text><text x="400" y="220" text-anchor="middle" class="dq-t" style="font-size:22px;fill:#56627C">每一輪 ${n} 題，題目每次都不一樣</text>`+crew();
+      onProg=null;
       setProg('選一個範圍，按「開始」');
       setDialog('yellow',`選要練習的範圍，按「開始」！答錯了，紅皮敏敏會告訴你翻到${BOOK}第幾頁。`);
-      controls.innerHTML=`<div class="controls qbox"><p class="q-prompt">要練習哪裡？</p><div class="answers stack dq-range">${sets.map((s,k)=>`<button class="ans${range===k?' right':''}" data-k="${k}"><b>${esc(s.name)}</b><small>${esc(s.sub||'')}</small></button>`).join('')}</div><button class="primary-btn wide" id="dqStart" ${range==null?'disabled':''}>隨機出題（${n} 題）</button><button class="primary-btn wide" id="dqAll" ${range==null?'disabled':''}>全部題目${range==null?'':`（${sets[range].items.length} 題）`}，照${BOOK}順序</button><button class="ghost-btn wide" id="dqList">看題目清單</button></div>`;
-      /* 全部題目：把範圍內的每一題照課本頁碼從前面排到後面，一題一題做完 */
-      $('#dqAll').onclick=()=>{unlockAudio();const pg=q=>parseInt(whichBook(q.p)[1])||0;begin(sets[range].items.map((q,k)=>[q,k]).sort((a,b)=>pg(a[0])-pg(b[0])||a[1]-b[1]).map(x=>x[0]),'all');};
+      controls.innerHTML=`<div class="controls qbox"><p class="q-prompt">要練習哪裡？</p><div class="answers stack dq-range">${sets.map((s,k)=>`<button class="ans${range===k?' right':''}" data-k="${k}"><b>${esc(s.name)}</b><small>${esc(s.sub||'')}</small></button>`).join('')}</div><button class="primary-btn wide" id="dqStart" ${range==null?'disabled':''}>隨機出題（${n} 題）</button><button class="primary-btn wide" id="dqAll" ${range==null?'disabled':''}>全部題目${range==null?'':`（${sets[range].items.length} 題）`}，照題號順序</button><button class="ghost-btn wide" id="dqList">看題目清單</button></div>`;
+      /* 全部題目：照題庫的固定順序（題號 W1、A1…），可以上一題、下一題、點題號跳到任何一題（使用者 2026-11-29 要求） */
+      $('#dqAll').onclick=()=>{unlockAudio();begin(sets[range].items.slice(),'all');};
       controls.querySelectorAll('.dq-range .ans').forEach(b=>b.onclick=()=>{range=+b.dataset.k;sfx.click();startScreen();});
       const sb=$('#dqStart');if(sb)sb.onclick=()=>{unlockAudio();begin(draw(sets[range].items,Math.min(n,sets[range].items.length)));};
       $('#dqList').onclick=()=>{unlockAudio();sfx.click();listScreen();};
@@ -395,35 +398,56 @@ const DRILL=(()=>{
       const set=sets[range==null?0:range],all=set.items;
       stage.onclick=null;
       stage.innerHTML=(bgArt||BG)()+`<rect x="120" y="80" width="560" height="200" rx="30" class="dq-board"/><text x="400" y="160" text-anchor="middle" class="dq-t" style="font-size:34px">所有題目</text><text x="400" y="215" text-anchor="middle" class="dq-t" style="font-size:22px;fill:#56627C">${esc(set.name)}・共 ${all.length} 題，照順序</text>`+crew();
+      onProg=null;
       setProg('點一題，從那一題開始');
       setDialog('blue','這裡照順序列出每一題。點一題，就從那一題開始照順序練；題號（例如 A3）可以用來回報問題。');
       controls.innerHTML=`<div class="controls qbox"><p class="q-prompt">${esc(set.name)}（${all.length} 題）</p><ol class="dq-all">${all.map((it,k)=>`<li><button class="dq-pick" data-k="${k}"><b>${esc(it.id)}</b><span class="t">${esc(it.q)}</span><small>${esc(KIND[it.k])}・${esc(whichBook(it.p).join(' p.'))}</small></button></li>`).join('')}</ol></div><div class="dq-actions"><button class="ghost-btn wide" id="dqBack">回到選範圍</button></div>`;
-      controls.querySelectorAll('.dq-pick').forEach(b=>b.onclick=()=>{unlockAudio();begin(all.slice(+b.dataset.k),true);});
+      controls.querySelectorAll('.dq-pick').forEach(b=>b.onclick=()=>{unlockAudio();begin(all.slice(),true,+b.dataset.k);});
       $('#dqBack').onclick=()=>{unlockAudio();startScreen();};
     };
-    let inOrder=false;
-    const begin=(list,ord=false)=>{inOrder=ord;round=list;i=0;first=[];wrongs=[];const t=pick([`開始囉！${BOOK}放在旁邊。`,`加油！答錯了就翻${BOOK}找一找。`]);setDialog(pick(['yellow','blue','ice']),t);say(t);step();};
+    let inOrder=false,stat=[];
+    /* stat[i]：'ok' 答對（最後一次作答第一次就對）、'bad' 有答錯過、undefined 還沒做 */
+    const begin=(list,ord=false,at=0)=>{inOrder=ord;round=list;i=at;stat=[];const t=pick([`開始囉！${BOOK}放在旁邊。`,`加油！答錯了就翻${BOOK}找一找。`]);setDialog(pick(['yellow','blue','ice']),t);say(t);step();};
+    const okN=()=>stat.filter(x=>x==='ok').length;
+    const prog=()=>setProg(`第 ${i+1} 題，共 ${round.length} 題`,`答對 ${okN()}`);
+    const go=k=>{unlockAudio();sfx.click&&sfx.click();i=k;step();};
+    /* 題目下面的導覽列：上一題、選題、下一題（答完才是綠色的「下一題」，沒答也可以先跳過） */
+    const nav=answered=>{
+      controls.querySelector('.dq-nav')?.remove();
+      const last=i>=round.length-1;
+      const row=document.createElement('div');row.className='dq-nav';
+      row.innerHTML=`<button class="ghost-btn dq-prev" ${i?'':'disabled'}>上一題</button><button class="ghost-btn dq-jumpbtn">選題 ${i+1}/${round.length}</button>`
+        +(answered?`<button class="more dq-next">${last?'看成績':'下一題'}${ICON_NEXT}</button>`:`<button class="ghost-btn dq-skip">${last?'看成績':'跳過'}</button>`);
+      controls.appendChild(row);
+      row.querySelector('.dq-prev').onclick=()=>go(i-1);
+      row.querySelector('.dq-jumpbtn').onclick=()=>{unlockAudio();jump();};
+      const nx=row.querySelector('.dq-next,.dq-skip');nx.onclick=()=>{unlockAudio();last?result():go(i+1);};
+      if(answered)nx.scrollIntoView({block:'nearest',behavior:'smooth'});
+    };
+    /* 選題：所有題號排成格子，綠＝答對、紅＝答錯過、白＝還沒做；點一下就跳到那一題 */
+    const jump=()=>{
+      const old=controls.querySelector('.dq-jump');if(old){old.remove();return;}
+      const box=document.createElement('div');box.className='controls qbox dq-jump';
+      box.innerHTML=`<p class="q-prompt">點題號，直接到那一題（綠：答對、紅：答錯過）</p><div class="dq-jgrid">${round.map((it,k)=>`<button class="dq-j ${stat[k]||''}${k===i?' on':''}" data-k="${k}">${esc(it.id)}</button>`).join('')}</div><button class="ghost-btn wide dq-jres">先練到這裡，看成績（做了 ${stat.filter(Boolean).length} 題）</button>`;
+      controls.prepend(box);
+      box.querySelectorAll('.dq-j').forEach(b=>b.onclick=()=>go(+b.dataset.k));
+      box.querySelector('.dq-jres').onclick=()=>{unlockAudio();result();};
+      box.scrollIntoView({block:'nearest',behavior:'smooth'});
+    };
     const step=()=>{
-      const okN=first.filter(Boolean).length;
-      setProg(`第 ${i+1} 題，共 ${round.length} 題`,`答對 ${okN}`);
+      prog();onProg=jump;
       ask(round[i],{prog:`${round[i].id}・${i+1} / ${round.length}`,state:{},onRight:f=>{
-        first.push(f);if(!f)wrongs.push(round[i]);
-        i++;
-        setProg(`第 ${Math.min(i+1,round.length)} 題，共 ${round.length} 題`,`答對 ${first.filter(Boolean).length}`);
-        const last=i>=round.length;
-        const b=document.createElement('button');b.className='more wide dq-next';b.innerHTML=(last?'看成績':'下一題')+ICON_NEXT;
-        b.onclick=()=>{unlockAudio();last?result():step();};
-        controls.appendChild(b);
-        /* 題目很多的時候（全部題目），可以先停下來看成績 */
-        if(!last&&round.length>n&&i>=5){const s=document.createElement('button');s.className='ghost-btn wide dq-stop';s.textContent=`先練到這裡，看成績（做了 ${i} 題）`;s.onclick=()=>{unlockAudio();round=round.slice(0,i);result();};controls.appendChild(s);}
-        b.scrollIntoView({block:'nearest',behavior:'smooth'});
+        stat[i]=f?'ok':'bad';prog();nav(true);
       }});
+      nav(false);
     };
     const result=()=>{
-      const ok=first.filter(Boolean).length,tot=round.length,s=Math.round(ok*100/tot);
+      onProg=null;
+      const ok=okN(),tot=Math.max(1,stat.filter(Boolean).length),s=Math.round(ok*100/tot);
+      const wrongs=round.filter((_,k)=>stat[k]==='bad');
       const msg=s===100?'全部第一次就答對！太厲害了！':s>=80?'好厲害！把錯的再練一次就全對了！':s>=60?`不錯喔！翻翻${BOOK}，再練一次！`:`沒關係！翻${BOOK}看一看，再練一次！`;
       stage.onclick=null;
-      stage.innerHTML=(bgArt||BG)()+`<rect x="120" y="54" width="560" height="250" rx="30" class="dq-board"/><text x="400" y="118" text-anchor="middle" class="dq-t" style="font-size:28px">第一次就答對</text><text x="400" y="200" text-anchor="middle" class="dq-big-n">${ok} / ${tot}</text><text x="400" y="260" text-anchor="middle" class="dq-t" style="font-size:22px;fill:#56627C">${esc(msg)}</text>`+crewRow(120,680,446,.42,CREW).replace(/class="pik /g,'class="pik talking ');
+      stage.innerHTML=(bgArt||BG)()+`<rect x="120" y="54" width="560" height="250" rx="30" class="dq-board"/><text x="400" y="118" text-anchor="middle" class="dq-t" style="font-size:28px">第一次就答對（做了 ${stat.filter(Boolean).length} 題）</text><text x="400" y="200" text-anchor="middle" class="dq-big-n">${ok} / ${tot}</text><text x="400" y="260" text-anchor="middle" class="dq-t" style="font-size:22px;fill:#56627C">${esc(msg)}</text>`+crewRow(120,680,446,.42,CREW).replace(/class="pik /g,'class="pik talking ');
       setDialog('yellow',msg);say(`第一次就答對 ${ok} 題。${msg}`);sfx.win();
       setProg(`練完一輪了！`,`${ok}/${tot}`);
       const W=[...new Map(wrongs.map(w=>[w.id,w])).values()];

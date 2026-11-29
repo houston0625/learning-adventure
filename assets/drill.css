@@ -85,3 +85,14 @@
 .dq-pad canvas{width:min(100%,260px);aspect-ratio:1/1;height:auto;background:#fff;border:3px solid #e2a8a0;border-radius:12px;touch-action:none;cursor:crosshair}
 .dq-wbar{display:flex;gap:10px}
 .dq-wbar button{flex:1}
+
+/* 練習場導覽：上一題／選題／下一題，選題格子 */
+.dq-nav{display:flex;gap:8px;margin-top:6px}
+.dq-nav>*{flex:1;min-height:48px;font-size:17px}
+.dq-nav .dq-next{flex:1.4}
+.dq-progpill.hit{cursor:pointer}
+.dq-jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;max-height:260px;overflow:auto;padding:2px}
+.dq-j{min-height:40px;border:2px solid #C9D6E6;border-radius:10px;background:#fff;font:700 15px var(--f-display);color:var(--ink);cursor:pointer}
+.dq-j.ok{background:#DFF3E3;border-color:#2F9E44;color:#1E6B30}
+.dq-j.bad{background:#FDE4E1;border-color:#E2483D;color:#A8281F}
+.dq-j.on{outline:3px solid #3f9cc8;outline-offset:1px}
