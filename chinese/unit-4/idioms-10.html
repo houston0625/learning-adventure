@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-title" content="成語挑戰">
+<title>第十課 成語挑戰</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css?v=1.25.0">
+<link rel="stylesheet" href="../../assets/idioms.css?v=1.25.0">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="導覽">
+    <a href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="currentColor"/></svg>回大廳</a>
+    <a class="ghost" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>第四單元</a>
+  </nav>
+  <header class="cover hopper" style="--cover-bg:#EEE8FB;--cover-bg-dark:#594085">
+    <svg id="coverArt" viewBox="0 0 1000 220" role="img" aria-label="成語挑戰封面"></svg>
+    <div class="cover-text"><div class="unit">第十課 補充</div><h1>成語挑戰</h1></div>
+  </header>
+  <p class="howto" id="howto"></p>
+  <div id="result"></div>
+  <div class="qlist" id="qlist"></div>
+  <div class="bar" id="bar"></div>
+</div>
+<footer class="fan-note" style="text-align:center;font-size:13px;color:#56627c;padding:4px 16px 20px">非官方、粉絲自製教材・僅供學習使用</footer>
+<script src="../../assets/pikmin.js?v=1.25.0"></script>
+<script>
+/* 第十課成語題庫，依 lesson_08_10_成語.md 的課本、講義與手寫補充編寫。 */
+const IDIOMS={coverBg:'#EEE8FB',coverInk:'#594085',coverLine:'#C6B4E6',
+bank:[
+  {w:'拾人牙慧',m:'比喻抄襲別人的言論或主張，帶有批評的意思。',qs:[
+    {k:'mean',opts:['抄襲別人的言論或主張','學到很多知識後提出新想法','自己騙自己，假裝問題不存在'],a:0},
+    {k:'fill',opts:['拾人牙慧','欣欣向榮','咬牙切齒'],a:0,q:'寫讀書心得時，如果只照抄別人的評論，就成了（_）。'},
+    {k:'fill',opts:['拾人牙慧','學富五車','哀鴻遍野'],a:0,q:'這篇文章把別人的見解照搬過來，一點自己的想法都沒有，只是（_）。'},
+    {k:'tf',q:'他把學姊在比賽中的發言原封不動拿來當自己的主張，實在是拾人牙慧。',a:true},
+    {k:'spell',opts:['拾人牙慧','拾人牙惠','拾人芽慧'],a:0},
+    {k:'tf',q:'她觀察了很久，終於想出一個沒人提出過的解法，真是拾人牙慧。',a:false,why:'她提出的是自己的新想法，沒有抄襲別人的見解。'}]},
+  {w:'掩耳盜鈴',m:'比喻想要瞞騙別人，結果只是在欺騙自己。',qs:[
+    {k:'mean',opts:['想騙過別人，結果只是在欺騙自己','因為受委屈而非常憤恨','到了絕境仍然努力抵抗'],a:0},
+    {k:'fill',opts:['掩耳盜鈴','學富五車','困獸猶鬥'],a:0,q:'明明知道錯題很多，他卻把考卷藏起來，以為這樣就能當作全對，簡直是（_）。'},
+    {k:'fill',opts:['掩耳盜鈴','咬牙切齒','韋編三絕'],a:0,q:'水管還在漏水，他只用音樂蓋過漏水聲，就以為大家不會發現，這根本是（_）。'},
+    {k:'tf',q:'他把催繳通知藏起來，以為家人看不到，事情就會自己解決，簡直是掩耳盜鈴。',a:true},
+    {k:'spell',opts:['掩耳盜鈴','掩耳盜玲','淹耳盜鈴'],a:0},
+    {k:'tf',q:'她發現自己寫錯答案，馬上主動說明並改正，真是掩耳盜鈴。',a:false,why:'她主動承認並改正錯誤，沒有想隱瞞，也沒有欺騙自己。'}]},
+  {w:'欣欣向榮',m:'形容草木繁盛，也比喻事物發展得很蓬勃。',qs:[
+    {k:'mean',opts:['草木繁盛，或事物蓬勃發展','草木枯萎，或事物逐漸衰退','讀書非常勤奮、認真'],a:0},
+    {k:'fill',opts:['欣欣向榮','咬牙切齒','哀鴻遍野'],a:0,q:'春雨過後，公園裡花開葉綠，呈現一片（_）的景象。'},
+    {k:'fill',opts:['欣欣向榮','困獸猶鬥','拾人牙慧'],a:0,q:'車站開通後，商店一家接著一家開張，附近的商圈（_）。'},
+    {k:'tf',q:'這座小鎮新開了許多商店，工作機會也變多了，處處欣欣向榮。',a:true},
+    {k:'spell',opts:['欣欣向榮','欣欣向容','新新向榮'],a:0},
+    {k:'tf',q:'長期缺水讓花草一株株枯死，花園顯得欣欣向榮。',a:false,why:'花草枯死是衰敗的景象，欣欣向榮形容生長茂盛。'}]},
+  {w:'學富五車',m:'形容一個人讀書很多，學識廣博。',qs:[
+    {k:'mean',opts:['讀書很多，懂得很多知識','抄別人的說法來當自己的意見','家裡的車子很多'],a:0},
+    {k:'fill',opts:['學富五車','困獸猶鬥','韋編三絕'],a:0,q:'這位老師讀過許多書，從歷史到天文都懂，真是（_）。'},
+    {k:'fill',opts:['學富五車','哀鴻遍野','掩耳盜鈴'],a:0,q:'爺爺（_），不論問他地理、歷史還是文學，他都能仔細講解。'},
+    {k:'tf',q:'那位教授學富五車，對語言、文學和歷史都有深入研究。',a:true},
+    {k:'spell',opts:['學富五車','學副五車','學富五軍'],a:0},
+    {k:'tf',q:'叔叔有五輛車，所以我們說他學富五車。',a:false,why:'這個成語形容學問豐富，和擁有幾輛車無關。'}]},
+  {w:'咬牙切齒',m:'形容非常悲痛憤恨。',qs:[
+    {k:'mean',opts:['非常悲痛憤恨','看見好事而非常高興','草木長得非常茂盛'],a:0},
+    {k:'fill',opts:['咬牙切齒','哀鴻遍野','拾人牙慧'],a:0,q:'聽說有人故意破壞大家辛苦做好的作品，同學們氣得（_）。'},
+    {k:'fill',opts:['咬牙切齒','韋編三絕','欣欣向榮'],a:0,q:'大家聽見有人故意傷害小動物，都氣得（_），替牠們抱不平。'},
+    {k:'tf',q:'看到有人故意推倒小朋友，大家氣得咬牙切齒。',a:true},
+    {k:'spell',opts:['咬牙切齒','咬牙切止','咬牙且齒'],a:0},
+    {k:'tf',q:'接到好朋友的生日邀請，她高興得咬牙切齒。',a:false,why:'收到邀請很高興，咬牙切齒形容悲痛或憤恨。'}]},
+  {w:'困獸猶鬥',m:'比喻處於絕境，仍然奮力抵抗。',qs:[
+    {k:'mean',opts:['處於絕境，仍然奮力抵抗','一遇到困難就馬上放棄','非常悲痛憤恨'],a:0},
+    {k:'fill',opts:['困獸猶鬥','韋編三絕','掩耳盜鈴'],a:0,q:'對手已經被逼到擂臺邊，仍（_），抓住最後的機會反擊。'},
+    {k:'fill',opts:['困獸猶鬥','拾人牙慧','學富五車'],a:0,q:'下棋時，他的棋子幾乎被吃光，局勢已無退路，卻仍（_），想辦法反擊。'},
+    {k:'tf',q:'故事裡，反派已經被包圍，還在奮力反抗，真是困獸猶鬥。',a:true},
+    {k:'spell',opts:['困獸猶鬥','困獸尤鬥','困獸猶斗'],a:0},
+    {k:'tf',q:'對手一被包圍就立刻投降，真是困獸猶鬥。',a:false,why:'立刻投降代表放棄抵抗，困獸猶鬥說的是身陷絕境仍然抵抗。'}]},
+  {w:'哀鴻遍野',m:'比喻到處都是流離失所、受苦的人。',qs:[
+    {k:'mean',opts:['到處都是流離失所、受苦的人','各地都很安定繁榮','一群鳥整齊地在天空飛行'],a:0},
+    {k:'fill',opts:['哀鴻遍野','拾人牙慧','欣欣向榮'],a:0,q:'大洪水沖毀了沿岸許多房屋，居民失去家園，四處（_）。'},
+    {k:'fill',opts:['哀鴻遍野','掩耳盜鈴','咬牙切齒'],a:0,q:'戰火讓各地居民被迫離家，一路上（_），令人難過。'},
+    {k:'tf',q:'地震摧毀了好幾個村子的房屋，許多人無家可歸，當地哀鴻遍野。',a:true},
+    {k:'spell',opts:['哀鴻遍野','哀洪遍野','哀鴻便野'],a:0},
+    {k:'tf',q:'居民安居樂業，街上處處歡笑，真是一片哀鴻遍野的景象。',a:false,why:'居民生活安定快樂，沒有到處流離失所的情形。'}]},
+  {w:'韋編三絕',m:'比喻讀書非常勤奮、認真。',qs:[
+    {k:'mean',opts:['讀書非常勤奮、認真','把別人的言論當作自己的主張','不想讀書，放著書本不用'],a:0},
+    {k:'fill',opts:['韋編三絕','掩耳盜鈴','學富五車'],a:0,q:'弟弟把一本書讀了又讀，還仔細做筆記，老師稱讚他有（_）的精神。'},
+    {k:'fill',opts:['韋編三絕','欣欣向榮','困獸猶鬥'],a:0,q:'孔子反覆研讀竹簡，連串竹簡的皮繩都翻斷了好幾次，這就是（_）的故事。'},
+    {k:'tf',q:'阿哲反覆研讀一本書，還把不懂的地方抄下來查資料，有韋編三絕的精神。',a:true},
+    {k:'spell',opts:['韋編三絕','韋編三決','違編三絕'],a:0},
+    {k:'tf',q:'他買了很多書，卻從來不打開，這就是韋編三絕。',a:false,why:'買了書卻從來不讀，沒有勤奮讀書的表現。'}]}
+]};
+</script>
+<script src="../../assets/idioms.js?v=1.25.0"></script>
+<script src="../../assets/catalog.js?v=1.26.0"></script>
+<script src="../../assets/report.js?v=1.25.0"></script>
+</body>
+</html>

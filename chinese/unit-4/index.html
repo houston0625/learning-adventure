@@ -57,6 +57,16 @@
         <span class="go">開始<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
       </div>
     </a>
+    <a class="card l1" href="idioms-10.html">
+      <svg class="art" id="artI10" viewBox="0 0 320 180" aria-hidden="true"></svg>
+      <div class="body">
+        <span class="tag">第十課補充</span>
+        <h2>成語挑戰</h2>
+        <ul><li>8 個成語（課本、講義與手寫補充）</li><li>每次 20 題，也可以練習所有題目</li><li>第十課「奇幻旋律」</li></ul>
+        <div class="meta"><span>20 題</span><span>題庫 48 題</span></div>
+        <span class="go">挑戰<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+      </div>
+    </a>
     <a class="card l2" href="hanzi-11.html">
       <svg class="art" id="artH11" viewBox="0 0 320 180" aria-hidden="true"></svg>
       <div class="body">
@@ -109,15 +119,16 @@ document.getElementById('coverArt').innerHTML=`<rect width="1000" height="300" f
   <path d="M380,150 Q440,120 500,150 T620,150 L610,172 Q560,150 500,172 T370,172Z" fill="#C4453A" stroke="#E9C98A" stroke-width="5"/>
   ${shuffle(KEYS).slice(0,6).map((k,i)=>pikAt(k,[110,200,290,710,800,890][i],290-(i%2)*8,.58,i%2?'':'wave')).join('')}`;
 const host=next();
-document.getElementById('intro').innerHTML=`<svg viewBox="-5 -24 110 178" aria-hidden="true"><g class="pik wave">${pikG(host)}</g></svg><p>我是<b>${name(host)}</b>！第四單元有第十、十一、十二課的生字卡和練習。練習裡有「寫國字」：看注音寫出生字，寫完按「對答案」和課本比一比！</p>`;
+document.getElementById('intro').innerHTML=`<svg viewBox="-5 -24 110 178" aria-hidden="true"><g class="pik wave">${pikG(host)}</g></svg><p>我是<b>${name(host)}</b>！第四單元有第十、十一、十二課的生字卡和練習，還有第十課的「成語挑戰」。練習裡有「寫國字」：看注音寫出生字，寫完按「對答案」和課本比一比！</p>`;
 document.getElementById('artH10').innerHTML=`<rect width="320" height="180" fill="#FFFDF4"/>${['幻', '旋', '瞬'].map((c,i)=>`<g transform="translate(${30+i*90},40)"><rect width="76" height="76" fill="#FFF" stroke="#E2A8A0" stroke-width="3"/><path d="M38,0 V76 M0,38 H76" stroke="#F0C9C4" stroke-width="1.5" stroke-dasharray="4 3"/><text x="38" y="58" text-anchor="middle" font-size="52" fill="#1E2A45">${c}</text></g>`).join('')}${pikAt('purple',270,176,.28)}`;
 document.getElementById('artH11').innerHTML=`<rect width="320" height="180" fill="#FFFDF4"/>${['鑰', '匙', '袋'].map((c,i)=>`<g transform="translate(${30+i*90},40)"><rect width="76" height="76" fill="#FFF" stroke="#E2A8A0" stroke-width="3"/><path d="M38,0 V76 M0,38 H76" stroke="#F0C9C4" stroke-width="1.5" stroke-dasharray="4 3"/><text x="38" y="58" text-anchor="middle" font-size="52" fill="#1E2A45">${c}</text></g>`).join('')}${pikAt('purple',270,176,.28)}`;
 document.getElementById('artH12').innerHTML=`<rect width="320" height="180" fill="#FFFDF4"/>${['鐘', '靈', '蹈'].map((c,i)=>`<g transform="translate(${30+i*90},40)"><rect width="76" height="76" fill="#FFF" stroke="#E2A8A0" stroke-width="3"/><path d="M38,0 V76 M0,38 H76" stroke="#F0C9C4" stroke-width="1.5" stroke-dasharray="4 3"/><text x="38" y="58" text-anchor="middle" font-size="52" fill="#1E2A45">${c}</text></g>`).join('')}${pikAt('purple',270,176,.28)}`;
 document.getElementById('artP10').innerHTML=`<rect width="320" height="180" fill="#3E2F6B"/><circle cx="250" cy="50" r="30" fill="#FFF3C4"/><path d="M60,110 Q110,90 160,110 T260,110 L250,130 Q200,112 150,130 T50,130Z" fill="#C4453A" stroke="#E9C98A" stroke-width="4"/>${pikAt('yellow',150,176,.3)}`;
 document.getElementById('artP11').innerHTML=`<rect width="320" height="180" fill="#E2F5FD"/><rect y="140" width="320" height="40" fill="#8FCB6A"/><rect x="200" y="60" width="50" height="80" rx="25" fill="#C4553A"/><circle cx="240" cy="100" r="4" fill="#E9C98A"/>${pikAt('white',90,176,.3)}`;
 document.getElementById('artP12').innerHTML=`<rect width="320" height="180" fill="#FCEBDD"/><rect y="130" width="320" height="50" fill="#C98A5A"/><path d="M120,128 Q120,100 150,100 L190,100 Q215,104 215,128Z" fill="#8A5A33"/>${pikAt('red',70,176,.3)}${pikAt('blue',260,176,.3)}`;
+document.getElementById('artI10').innerHTML=`<rect width="320" height="180" fill="#EEE8FB"/>${['拾人牙慧','欣欣向榮','學富五車'].map((w,i)=>`<g transform="translate(${20+i*95},${40+(i%2)*30})"><rect width="88" height="34" rx="8" fill="#FFF" stroke="#C6B4E6" stroke-width="2"/><text x="44" y="24" text-anchor="middle" font-size="17" fill="#594085">${w}</text></g>`).join('')}${pikAt('purple',160,176,.32)}`;
 </script>
-<script src="../../assets/catalog.js?v=1.25.0"></script>
+<script src="../../assets/catalog.js?v=1.26.0"></script>
 <script src="../../assets/report.js?v=1.25.0"></script>
 </body>
 </html>
