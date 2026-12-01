@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=1.25.0">
+<link rel="stylesheet" href="../../assets/site.css?v=1.27.0">
 <style>
 /* Layout: nav pills, unit banner, lesson cards (3 → 1 columns), notes for parents */
 .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -111,7 +111,7 @@
 </div>
 <footer class="fan-note" style="text-align:center;font-size:13px;color:#56627c;padding:4px 16px 20px">非官方、粉絲自製教材・僅供學習使用</footer>
 
-<script src="../../assets/pikmin.js?v=1.25.0"></script>
+<script src="../../assets/pikmin.js?v=1.27.0"></script>
 <script>
 const {pikG,pikAt,shuffle,KEYS,next,name}=Pik;
 document.getElementById('coverArt').innerHTML=`<rect width="1000" height="300" fill="#3E2F6B"/>
@@ -128,7 +128,7 @@ document.getElementById('artP11').innerHTML=`<rect width="320" height="180" fill
 document.getElementById('artP12').innerHTML=`<rect width="320" height="180" fill="#FCEBDD"/><rect y="130" width="320" height="50" fill="#C98A5A"/><path d="M120,128 Q120,100 150,100 L190,100 Q215,104 215,128Z" fill="#8A5A33"/>${pikAt('red',70,176,.3)}${pikAt('blue',260,176,.3)}`;
 document.getElementById('artI10').innerHTML=`<rect width="320" height="180" fill="#EEE8FB"/>${['拾人牙慧','欣欣向榮','學富五車'].map((w,i)=>`<g transform="translate(${20+i*95},${40+(i%2)*30})"><rect width="88" height="34" rx="8" fill="#FFF" stroke="#C6B4E6" stroke-width="2"/><text x="44" y="24" text-anchor="middle" font-size="17" fill="#594085">${w}</text></g>`).join('')}${pikAt('purple',160,176,.32)}`;
 </script>
-<script src="../../assets/catalog.js?v=1.26.0"></script>
-<script src="../../assets/report.js?v=1.25.0"></script>
+<script src="../../assets/catalog.js?v=1.27.0"></script>
+<script src="../../assets/report.js?v=1.27.0"></script>
 </body>
 </html>

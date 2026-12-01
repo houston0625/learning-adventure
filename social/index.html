@@ -9,13 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=1.25.0">
+<link rel="stylesheet" href="../assets/site.css?v=1.27.0">
 <style>
 /* Layout: nav pills, a short map-and-meadow banner, then unit cards (2 → 1 columns) */
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:760px){.cards{grid-template-columns:1fr}}
 .u1 .tag{background:#ffecd6;color:#a35a12}
 .u2 .tag{background:#e2f5fd;color:#2c6f93}
+.u3 .tag{background:#f9e3df;color:#943d57}
+.u4 .tag{background:#e4e9fa;color:#405fa1}
 </style>
 </head>
 <body>
@@ -58,10 +60,29 @@
         <span class="go">進入單元<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
       </div>
     </a>
+
+    <a class="card u3" href="unit-3/index.html">
+      <svg class="art" id="art3" viewBox="0 0 320 180" aria-hidden="true"></svg>
+      <div class="body"><span class="tag">第三單元</span><h2>家鄉的傳統信仰與老街</h2>
+        <ul><li>信仰與生活</li><li>老街與生活</li></ul>
+        <div class="meta"><span>2 課</span><span>每課都有小測驗</span></div>
+        <span class="go">進入單元<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+      </div>
+    </a>
+
+    <a class="card u4" href="unit-4/index.html">
+      <svg class="art" id="art4" viewBox="0 0 320 180" aria-hidden="true"></svg>
+      <div class="body"><span class="tag">第四單元</span><h2>家鄉的作息、節慶與節日</h2>
+        <ul><li>生活的作息</li><li>傳統的節慶</li><li>現代的節日</li></ul>
+        <div class="meta"><span>3 課</span><span>每課都有小測驗</span></div>
+        <span class="go">進入單元<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+      </div>
+    </a>
   </main>
 </div>
 
-<script src="../assets/pikmin.js?v=1.25.0"></script>
+<script src="../assets/pikmin.js?v=1.27.0"></script>
+<script src="../assets/social-illustrations.js?v=1.27.0"></script>
 <script>
 const {pikG,pikAt,next,sun,cloud,name}=Pik;
 
@@ -87,9 +108,11 @@ document.getElementById('art2').innerHTML=`<rect width="320" height="180" fill="
   <g transform="translate(160,110)"><path d="M-90,0 L-90,-34 L0,-64 L90,-34 L90,0Z" fill="#B5543A"/><rect x="-80" y="-34" width="160" height="40" fill="#E8C9A6" stroke="#8A5A33" stroke-width="2"/><rect x="-12" y="-22" width="24" height="28" fill="#8A5A33"/></g>
   <rect y="146" width="320" height="34" fill="#79C05A"/>
   ${pikAt(next(),60,174,.34)}${pikAt(next(),262,174,.34)}`;
+SocialArt.cover(document.getElementById('art3'),["temple","street","rainbow"],3);
+SocialArt.cover(document.getElementById('art4'),["calendar","field","lantern"],4);
 </script>
 <footer class="fan-note" style="text-align:center;font-size:13px;color:#56627c;padding:4px 16px 20px">非官方、粉絲自製教材・僅供學習使用</footer>
-<script src="../assets/catalog.js?v=1.25.0"></script>
-<script src="../assets/report.js?v=1.25.0"></script>
+<script src="../assets/catalog.js?v=1.27.0"></script>
+<script src="../assets/report.js?v=1.27.0"></script>
 </body>
 </html>

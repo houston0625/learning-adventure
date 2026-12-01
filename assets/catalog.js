@@ -146,6 +146,15 @@ window.CATALOG = [
       { name: '第二單元 家鄉的傳統住屋與器物', dir: 'unit-2', lessons: [
         { name: '2-1 傳統住屋與生活', file: 'lesson-2-1.html' },
         { name: '2-2 器物與生活', file: 'lesson-2-2.html' }
+      ] },
+      { name: '第三單元 家鄉的傳統信仰與老街', dir: 'unit-3', lessons: [
+        { name: '3-1 信仰與生活', file: 'lesson-3-1.html' },
+        { name: '3-2 老街與生活', file: 'lesson-3-2.html' }
+      ] },
+      { name: '第四單元 家鄉的作息、節慶與節日', dir: 'unit-4', lessons: [
+        { name: '4-1 生活的作息', file: 'lesson-4-1.html' },
+        { name: '4-2 傳統的節慶', file: 'lesson-4-2.html' },
+        { name: '4-3 現代的節日', file: 'lesson-4-3.html' }
       ] }
     ]
   }
