@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=1.27.0">
+<link rel="stylesheet" href="assets/chinese-menu.css?v=1.28.0">
 <style>
 /* Layout: a sunny cover band with the whole crew, then five subject cards
    (3 + 2 centred on a six-column grid → 2 columns → 1 column) */
@@ -44,16 +45,18 @@
   </section>
 
   <main class="cards">
-    <a class="card s-chinese" href="chinese/index.html">
+    <section class="card s-chinese" aria-labelledby="chineseHeading">
       <svg class="art" id="artChinese" viewBox="0 0 320 180" aria-hidden="true"></svg>
       <div class="body">
         <span class="tag">國語</span>
-        <h2>國語<small>Chinese</small></h2>
-        <p>讀課文、認生字，每個字都有注音。</p>
-        <div class="meta"><span>2 個單元</span><span>5 課＋成語挑戰</span></div>
-        <span class="go">出發<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+        <h2 id="chineseHeading">國語<small>Chinese</small></h2>
+        <div class="exam-links">
+          <a class="go" href="chinese/midterm/index.html"><span>期中考<small>（第 1～6 課）</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></a>
+          <a class="go" href="chinese/final/index.html"><span>期末考<small>（第 7～12 課）</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></a>
+          <a class="go" href="chinese/zyzx/index.html"><span>字音字形測驗</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></a>
+        </div>
       </div>
-    </a>
+    </section>
 
     <a class="card s-english" href="english/index.html">
       <svg class="art" id="artEnglish" viewBox="0 0 320 180" aria-hidden="true"></svg>
@@ -187,9 +190,9 @@ document.getElementById('artSocial').innerHTML=`<rect width="320" height="180" f
     <button class="ver-close" id="verClose" type="button">關閉</button>
   </div>
 </div>
-<script src="assets/changelog.js?v=1.27.0"></script>
+<script src="assets/changelog.js?v=1.28.0"></script>
 <script src="assets/version.js?v=1.27.0"></script>
-<script src="assets/catalog.js?v=1.27.0"></script>
-<script src="assets/report.js?v=1.27.0"></script>
+<script src="assets/catalog.js?v=1.28.0"></script>
+<script src="assets/report.js?v=1.28.0"></script>
 </body>
 </html>

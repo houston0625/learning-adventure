@@ -2,47 +2,44 @@
    每一科 → 單元 → 課。各科的單元、課的名稱寫法可以不一樣，照課本寫就好。
    新增一課時，在這裡加一行；「回報問題」的選單會自動更新。
    dir／file 是網頁放的資料夾和檔名：在某一課（或某一單元）按「回報問題」時，靠它自動帶入目前的科目、單元、課。
+   課程若在不同資料夾，可用該課的 dir 指定位置。
    open:false 的科目代表還沒開放，不會出現在「回報問題」的選項裡；開放後改成 open:true。 */
 window.CATALOG = [
   {
     id: 'chinese', name: '國語', open: true, dir: 'chinese',
     units: [
-      { name: '第一單元', dir: 'unit-1', lessons: [
-        { name: '第一課 水陸小高手', file: 'lesson-1.html' },
-        { name: '第二課 放學後', file: 'lesson-2.html' },
-        { name: '第二課補充 成語挑戰', file: 'idioms-2.html' },
-        { name: '第三課 我的籃球夢', file: 'lesson-3.html' },
-        { name: '第三課補充 成語挑戰', file: 'idioms-3.html' }
+      { name: '期中考（第 1～6 課）', dir: 'midterm', lessons: [
+        { name: '第一課 水陸小高手', dir: 'unit-1', file: 'lesson-1.html' },
+        { name: '第二課 放學後', dir: 'unit-1', file: 'lesson-2.html' },
+        { name: '第二課補充 成語挑戰', dir: 'unit-1', file: 'idioms-2.html' },
+        { name: '第三課 我的籃球夢', dir: 'unit-1', file: 'lesson-3.html' },
+        { name: '第三課補充 成語挑戰', dir: 'unit-1', file: 'idioms-3.html' },
+        { name: '第四課 永遠的馬偕', dir: 'unit-2', file: 'lesson-4.html' },
+        { name: '第四課補充 成語挑戰', dir: 'unit-2', file: 'idioms-4.html' },
+        { name: '第五課 假如給我三天光明', dir: 'unit-2', file: 'lesson-5.html' },
+        { name: '第五課補充 成語挑戰', dir: 'unit-2', file: 'idioms-5.html' },
+        { name: '第六課 攀登生命的高峰', dir: 'unit-2', file: 'lesson-6.html' },
+        { name: '第六課補充 成語挑戰', dir: 'unit-2', file: 'idioms-6.html' }
       ] },
-      { name: '第二單元', dir: 'unit-2', lessons: [
-        { name: '第四課 永遠的馬偕', file: 'lesson-4.html' },
-        { name: '第四課補充 成語挑戰', file: 'idioms-4.html' },
-        { name: '第五課 假如給我三天光明', file: 'lesson-5.html' },
-        { name: '第五課補充 成語挑戰', file: 'idioms-5.html' },
-        { name: '第六課 攀登生命的高峰', file: 'lesson-6.html' },
-        { name: '第六課補充 成語挑戰', file: 'idioms-6.html' }
+      { name: '期末考（第 7～12 課）', dir: 'final', lessons: [
+        { name: '第七課 生字卡', dir: 'unit-3', file: 'hanzi-7.html' },
+        { name: '第七課 習作練習', dir: 'unit-3', file: 'practice-7.html' },
+        { name: '第七課補充 成語挑戰', dir: 'unit-3', file: 'idioms-7.html' },
+        { name: '第八課 生字卡', dir: 'unit-3', file: 'hanzi-8.html' },
+        { name: '第八課 習作練習', dir: 'unit-3', file: 'practice-8.html' },
+        { name: '第八課補充 成語挑戰', dir: 'unit-3', file: 'idioms-8.html' },
+        { name: '第九課 生字卡', dir: 'unit-3', file: 'hanzi-9.html' },
+        { name: '第九課 練習', dir: 'unit-3', file: 'practice-9.html' },
+        { name: '第九課補充 成語挑戰', dir: 'unit-3', file: 'idioms-9.html' },
+        { name: '第十課 生字卡', dir: 'unit-4', file: 'hanzi-10.html' },
+        { name: '第十課 練習', dir: 'unit-4', file: 'practice-10.html' },
+        { name: '第十課補充 成語挑戰', dir: 'unit-4', file: 'idioms-10.html' },
+        { name: '第十一課 生字卡', dir: 'unit-4', file: 'hanzi-11.html' },
+        { name: '第十一課 練習', dir: 'unit-4', file: 'practice-11.html' },
+        { name: '第十二課 生字卡', dir: 'unit-4', file: 'hanzi-12.html' },
+        { name: '第十二課 練習', dir: 'unit-4', file: 'practice-12.html' }
       ] },
-      { name: '第三單元', dir: 'unit-3', lessons: [
-        { name: '第七課 生字卡', file: 'hanzi-7.html' },
-        { name: '第七課 習作練習', file: 'practice-7.html' },
-        { name: '第七課補充 成語挑戰', file: 'idioms-7.html' },
-        { name: '第八課 生字卡', file: 'hanzi-8.html' },
-        { name: '第八課 習作練習', file: 'practice-8.html' },
-        { name: '第八課補充 成語挑戰', file: 'idioms-8.html' },
-        { name: '第九課 生字卡', file: 'hanzi-9.html' },
-        { name: '第九課 練習', file: 'practice-9.html' },
-        { name: '第九課補充 成語挑戰', file: 'idioms-9.html' }
-      ] },
-      { name: '第四單元', dir: 'unit-4', lessons: [
-        { name: '第十課 生字卡', file: 'hanzi-10.html' },
-        { name: '第十課 練習', file: 'practice-10.html' },
-        { name: '第十課補充 成語挑戰', file: 'idioms-10.html' },
-        { name: '第十一課 生字卡', file: 'hanzi-11.html' },
-        { name: '第十一課 練習', file: 'practice-11.html' },
-        { name: '第十二課 生字卡', file: 'hanzi-12.html' },
-        { name: '第十二課 練習', file: 'practice-12.html' }
-      ] },
-      { name: '字音字形', dir: 'zyzx', lessons: [
+      { name: '字音字形測驗', dir: 'zyzx', lessons: [
         { name: '第 1 頁 字音（一） 1～50', file: 'test-1.html' },
         { name: '第 2 頁 字音（一） 51～100', file: 'test-2.html' },
         { name: '第 3 頁 字形（一） 1～50', file: 'test-3.html' },

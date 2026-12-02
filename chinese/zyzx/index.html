@@ -2,8 +2,8 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="apple-mobile-web-app-title" content="字音字形">
-<title>國語・字音字形</title>
+<meta name="apple-mobile-web-app-title" content="字音字形測驗">
+<title>國語・字音字形測驗</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,11 +12,12 @@
 <link rel="stylesheet" href="../../assets/site.css?v=1.27.0">
 <style>
 /* Layout: nav pills, banner, four test cards (each one answer sheet, two pages of 50), notes for parents */
+.test-groups{display:grid;gap:24px}
+.test-groups h2{margin:0 0 10px}
+.test-groups .card h3{margin:0;font:700 26px/1.2 var(--f-display)}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:760px){.cards{grid-template-columns:1fr}}
 .cover{background:#FDE4E1}
-.yin .tag{background:#e2f5fd;color:#2c6f93}
-.xing .tag{background:#fde4e1;color:#a8281f}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
 .two .go{margin-top:0;text-decoration:none;font-size:18px}
 .two .go small{font-size:14px;font-weight:600;opacity:.9}
@@ -27,17 +28,20 @@
   <nav class="nav" aria-label="導覽">
     <a href="../../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h5v-5.5h3v5.5h5V10" fill="currentColor"/></svg>回大廳</a>
     <a class="ghost" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>國語</a>
-    <span class="crumb">皮皮學習樂園 › 國語 › 字音字形</span>
+    <span class="crumb">皮皮學習樂園 › 國語 › 字音字形測驗</span>
   </nav>
 
   <header class="cover hopper">
     <svg id="coverArt" viewBox="0 0 1000 300" role="img" aria-label="字音字形封面：注音卡和國字卡"></svg>
-    <div class="cover-text"><div class="unit">國語四上</div><h1>字音字形</h1></div>
+    <div class="cover-text"><div class="unit">國語四上</div><h1>字音字形測驗</h1></div>
   </header>
 
   <section class="intro hopper" id="intro"></section>
 
-  <main class="cards" id="cards"></main>
+  <main class="test-groups">
+    <section aria-labelledby="testYin"><h2 id="testYin">字音</h2><div class="cards" id="yinCards"></div></section>
+    <section aria-labelledby="testXing"><h2 id="testXing">字形</h2><div class="cards" id="xingCards"></div></section>
+  </main>
 
   <section class="tips">
     <h3>給爸爸媽媽</h3>
@@ -54,14 +58,14 @@
 <script>
 const {pikG,pikAt,shuffle,KEYS,next,name}=Pik;
 const SHEETS=[['字音（一）','yin','分際、拘泥、豁達大度…'],['字形（一）','xing','明察秋毫、斷垣殘壁…'],['字音（二）','yin','荏苒、星宿、不著痕跡…'],['字形（二）','xing','奠基、坎坷、罄竹難書…']];
-const ARROW='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>';
-document.getElementById('cards').innerHTML=SHEETS.map(([nm,k,eg],i)=>`<section class="card ${k}">
+const sheetCard=([nm,k,eg],i)=>`<section class="card ${k}">
   <svg class="art" viewBox="0 0 320 180" aria-hidden="true">${art(k,i)}</svg>
-  <div class="body"><span class="tag">${k==='yin'?'字音':'字形'}</span><h2>${nm}</h2>
+  <div class="body"><h3>${nm}</h3>
     <ul><li>${k==='yin'?'看國字，選出正確的注音':'看詞語，選出正確的國字'}</li><li>例如：${eg}</li></ul>
     <div class="meta"><span>100 題</span><span>分 2 頁</span></div>
     <div class="two"><a class="go" href="test-${i*2+1}.html">第 ${i*2+1} 頁<small>1～50</small></a><a class="go" href="test-${i*2+2}.html">第 ${i*2+2} 頁<small>51～100</small></a></div>
-  </div></section>`).join('');
+  </div></section>`;
+SHEETS.forEach((sheet,i)=>document.getElementById(sheet[1]+'Cards').insertAdjacentHTML('beforeend',sheetCard(sheet,i)));
 function art(k,i){
   const bg=k==='yin'?'#E2F5FD':'#FDE4E1', ink=k==='yin'?'#2C6F93':'#A8281F';
   const cards=k==='yin'?['ㄅ','ㄆ','ㄇ']:['字','音','形'];
@@ -74,7 +78,7 @@ document.getElementById('coverArt').innerHTML=`<rect width="1000" height="300" f
 const host=next();
 document.getElementById('intro').innerHTML=`<svg viewBox="-5 -24 110 178" aria-hidden="true"><g class="pik wave">${pikG(host)}</g></svg><p>我是<b>${name(host)}</b>！字音字形一共 400 題，分成 8 頁，每頁 50 題。一次做一頁就好，加油！</p>`;
 </script>
-<script src="../../assets/catalog.js?v=1.27.0"></script>
-<script src="../../assets/report.js?v=1.27.0"></script>
+<script src="../../assets/catalog.js?v=1.28.0"></script>
+<script src="../../assets/report.js?v=1.28.0"></script>
 </body>
 </html>

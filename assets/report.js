@@ -42,7 +42,7 @@ const REPORT_FORM = {
 
     <div class="rep-two">
       <section class="rep-q">
-        <label class="rep-l" for="repUnit"><span class="rep-n">2</span>哪一個單元？<b class="rep-req">必填</b></label>
+        <label class="rep-l" for="repUnit"><span class="rep-n">2</span><span id="repUnitLabel">哪一個單元？</span><b class="rep-req">必填</b></label>
         <select id="repUnit" disabled><option value="">先選科目</option></select>
       </section>
       <section class="rep-q">
@@ -90,6 +90,7 @@ const REPORT_FORM = {
   const form = $('repForm'), unitSel = $('repUnit'), lessonSel = $('repLesson');
   const st = { s: null, t: null };
   const subj = () => C.concat([SITE]).find(x => x.id === st.s);
+  const chineseScope = () => st.s === 'chinese';
   const clearErr = () => { $('repErr').textContent = ''; };
   const pick = (box, attr, val) => box.querySelectorAll('.rep-chip').forEach(b => b.classList.toggle('on', b.dataset[attr] === val));
 
@@ -99,12 +100,13 @@ const REPORT_FORM = {
     const opts = s.open && s.units.length ? s.units.map(u => u.name) : [s.id === 'site' ? '首頁或整個網站' : WHOLE_SUBJECT];
     unitSel.innerHTML = (opts.length > 1 ? '<option value="">請選擇</option>' : '') + opts.map(o => `<option>${esc(o)}</option>`).join('');
     unitSel.disabled = false;
+    $('repUnitLabel').textContent = chineseScope() ? '哪個範圍？' : '哪一個單元？';
     fillLessons();
   }
   function fillLessons() {
     const s = subj(), u = s && s.units.find(x => x.name === unitSel.value);
-    if (!u) { lessonSel.innerHTML = `<option value="">${unitSel.value ? '—' : '先選單元'}</option>`; lessonSel.disabled = true; return; }
-    lessonSel.innerHTML = `<option value="">${WHOLE_UNIT}</option>` + u.lessons.map(l => `<option>${esc(l.name)}</option>`).join('');
+    if (!u) { lessonSel.innerHTML = `<option value="">${unitSel.value ? '—' : chineseScope() ? '先選範圍' : '先選單元'}</option>`; lessonSel.disabled = true; return; }
+    lessonSel.innerHTML = `<option value="">${chineseScope() ? '整個範圍（不確定是哪一課）' : WHOLE_UNIT}</option>` + u.lessons.map(l => `<option>${esc(l.name)}</option>`).join('');
     lessonSel.disabled = false;
   }
   $('repSubj').onclick = e => { const b = e.target.closest('.rep-chip'); if (!b) return; st.s = b.dataset.s; pick($('repSubj'), 's', st.s); fillUnits(); clearErr(); };
@@ -117,6 +119,7 @@ const REPORT_FORM = {
     pane.querySelectorAll('.rep-chip.on').forEach(b => b.classList.remove('on'));
     unitSel.innerHTML = '<option value="">先選科目</option>'; unitSel.disabled = true;
     lessonSel.innerHTML = '<option value="">先選單元</option>'; lessonSel.disabled = true;
+    $('repUnitLabel').textContent = '哪一個單元？';
     $('repCount').textContent = `0 / ${MAX}`; clearErr(); $('repAuto').hidden = true;
     form.hidden = false; $('repDone').hidden = true;
   }
@@ -126,8 +129,9 @@ const REPORT_FORM = {
     for (let i = 0; i < seg.length; i++) {
       const s = C.find(x => x.dir === seg[i]);
       if (!s) continue;
-      const u = s.units.find(x => x.dir === seg[i + 1]);
-      const l = u && u.lessons.find(x => x.file === seg[i + 2]);
+      const [dir, file] = seg.slice(i + 1, i + 3);
+      const u = s.units.find(x => x.dir === dir || x.lessons.some(lesson => lesson.dir === dir));
+      const l = u?.lessons.find(x => (x.dir || u.dir) === dir && x.file === file);
       return { s, u, l };
     }
     return null;
@@ -166,7 +170,7 @@ const REPORT_FORM = {
   form.onsubmit = e => {
     e.preventDefault();
     const desc = $('repDesc').value.trim();
-    const miss = !st.s ? '請選擇是哪一科。' : !unitSel.value ? '請選擇是哪一個單元。' : !st.t ? '請選擇是什麼問題。' : desc.length < 5 ? '請再多寫一點說明（至少 5 個字）。' : '';
+    const miss = !st.s ? '請選擇是哪一科。' : !unitSel.value ? (chineseScope() ? '請選擇是哪個範圍。' : '請選擇是哪一個單元。') : !st.t ? '請選擇是什麼問題。' : desc.length < 5 ? '請再多寫一點說明（至少 5 個字）。' : '';
     if (miss) { $('repErr').textContent = miss; return; }
     const where = $('repWhere').value.trim();
     const v = {
