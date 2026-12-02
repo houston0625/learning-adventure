@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=1.27.0">
+<link rel="stylesheet" href="../../assets/site.css?v=1.30.1">
 <style>
 /* Layout: cover band, host speech, three lesson cards + the practice card (2 → 1 columns), parent tips */
 .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -89,7 +89,7 @@
   </section>
 </div>
 
-<script src="../../assets/pikmin.js?v=1.27.0"></script>
+<script src="../../assets/pikmin.js?v=1.30.1"></script>
 <script>
 const {pikG,pikAt,shuffle,KEYS}=Pik;
 document.getElementById('coverArt').innerHTML=`<rect width="1000" height="300" fill="#E6E0FA"/><circle cx="880" cy="70" r="34" fill="#FFD23F"/>
@@ -102,7 +102,7 @@ document.getElementById('intro').innerHTML=`<svg viewBox="-5 -24 110 178" aria-h
 document.getElementById('artP').innerHTML=`<rect width="320" height="180" fill="#FFF6E6"/><rect y="110" width="320" height="70" fill="#F5D98A"/>${['?','✓','?'].map((t,i)=>`<g transform="translate(${80+i*80},70)"><circle r="30" fill="#FFFFFF" stroke="#9FD3EA" stroke-width="4"/><text y="13" text-anchor="middle" font-size="36" font-weight="700" fill="${t==='✓'?'#2F9E44':'#2C6F93'}" font-family="Fredoka,sans-serif">${t}</text></g>`).join('')}${pikAt('yellow',40,176,.3)}${pikAt('purple',280,176,.3)}`;
 </script>
 <footer class="fan-note" style="text-align:center;font-size:13px;color:#56627c;padding:4px 16px 20px">非官方、粉絲自製教材・僅供學習使用</footer>
-<script src="../../assets/catalog.js?v=1.27.0"></script>
-<script src="../../assets/report.js?v=1.27.0"></script>
+<script src="../../assets/catalog.js?v=1.30.1"></script>
+<script src="../../assets/report.js?v=1.30.1"></script>
 </body>
 </html>

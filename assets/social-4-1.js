@@ -20,7 +20,7 @@
     unit:4,title:'生活的作息',master:'生活作息',gameIcons:['sun','field','calendar'],
     intro:{page:'70～71',lead:'跟著太陽和日曆，看看人們怎麼安排一天和一年！'},
     games:[
-      {label:'太陽下的工作日',page:72,task:'切換日出和日落，再幫農家安排工作和休息。',icons:['field','sun','moon'],rounds:[
+      {label:'太陽下的工作日',page:72,task:'切換日出和日落，再幫農家安排工作和休息。',icons:['field'],rounds:[
         explore(72,'看看日出與日落的農家生活',[
           ['日出','太陽升起，居民準備下田工作。','sun'],
           ['日落','太陽下山，居民回家休息。','moon']
