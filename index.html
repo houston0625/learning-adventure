@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=1.27.0">
-<link rel="stylesheet" href="assets/chinese-menu.css?v=1.28.0">
+<link rel="stylesheet" href="assets/exam-menu.css?v=1.29.0">
 <style>
 /* Layout: a sunny cover band with the whole crew, then five subject cards
    (3 + 2 centred on a six-column grid → 2 columns → 1 column) */
@@ -80,27 +80,29 @@
       </div>
     </a>
 
-    <a class="card s-math" href="math/index.html">
+    <section class="card s-math" aria-labelledby="mathHeading">
       <svg class="art" id="artMath" viewBox="0 0 320 180" aria-hidden="true"></svg>
       <div class="body">
         <span class="tag">數學</span>
-        <h2>數學<small>Math</small></h2>
-        <p>大數、乘除應用題、量角度、公里，動手玩數學。</p>
-        <div class="meta"><span>4 個單元</span><span>6 課</span></div>
-        <span class="go">出發<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+        <h2 id="mathHeading">數學<small>Math</small></h2>
+        <div class="exam-links">
+          <a class="go" href="math/midterm/index.html"><span>期中考<small>（第 1～5 單元）</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></a>
+          <a class="go" href="math/final/index.html"><span>期末考<small>（第 6～10 單元）</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></a>
+        </div>
       </div>
-    </a>
+    </section>
 
-    <a class="card s-social" href="social/index.html">
+    <section class="card s-social" aria-labelledby="socialHeading">
       <svg class="art" id="artSocial" viewBox="0 0 320 180" aria-hidden="true"></svg>
       <div class="body">
         <span class="tag">社會</span>
-        <h2>社會<small>Social Studies</small></h2>
-        <p>認識家鄉的地形、氣候和傳統生活。</p>
-        <div class="meta"><span>2 個單元</span><span>5 課</span></div>
-        <span class="go">出發<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></span>
+        <h2 id="socialHeading">社會<small>Social Studies</small></h2>
+        <div class="exam-links">
+          <a class="go" href="social/midterm/index.html"><span>期中考<small>（第 1、2 單元）</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></a>
+          <a class="go" href="social/final/index.html"><span>期末考<small>（第 3、4 單元）</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></a>
+        </div>
       </div>
-    </a>
+    </section>
   </main>
 
   <section class="tips">
@@ -190,9 +192,9 @@ document.getElementById('artSocial').innerHTML=`<rect width="320" height="180" f
     <button class="ver-close" id="verClose" type="button">關閉</button>
   </div>
 </div>
-<script src="assets/changelog.js?v=1.28.0"></script>
+<script src="assets/changelog.js?v=1.30.0"></script>
 <script src="assets/version.js?v=1.27.0"></script>
-<script src="assets/catalog.js?v=1.28.0"></script>
-<script src="assets/report.js?v=1.28.0"></script>
+<script src="assets/catalog.js?v=1.30.0"></script>
+<script src="assets/report.js?v=1.30.0"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
 .exam-lessons.final .tag{background:#E2F5FD;color:#265D79}
 .lesson-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
 .lesson-actions a{display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--leaf-soft);color:var(--leaf-deep);font-weight:700;text-decoration:none}
-.lesson-actions .idiom{background:#FFF3C4;color:#704C00;border-color:#E8D494}
+.lesson-actions .idiom,.lesson-actions .practice{background:#FFF3C4;color:#704C00;border-color:#E8D494}
 .fan-note{text-align:center;font-size:13px;color:#56627c;padding:4px 16px 20px}
 @media(max-width:900px){.exam-lessons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.exam-lessons{grid-template-columns:1fr}}

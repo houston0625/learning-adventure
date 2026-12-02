@@ -90,7 +90,7 @@ const REPORT_FORM = {
   const form = $('repForm'), unitSel = $('repUnit'), lessonSel = $('repLesson');
   const st = { s: null, t: null };
   const subj = () => C.concat([SITE]).find(x => x.id === st.s);
-  const chineseScope = () => st.s === 'chinese';
+  const examScope = () => ['chinese', 'math', 'social'].includes(st.s);
   const clearErr = () => { $('repErr').textContent = ''; };
   const pick = (box, attr, val) => box.querySelectorAll('.rep-chip').forEach(b => b.classList.toggle('on', b.dataset[attr] === val));
 
@@ -100,13 +100,13 @@ const REPORT_FORM = {
     const opts = s.open && s.units.length ? s.units.map(u => u.name) : [s.id === 'site' ? '首頁或整個網站' : WHOLE_SUBJECT];
     unitSel.innerHTML = (opts.length > 1 ? '<option value="">請選擇</option>' : '') + opts.map(o => `<option>${esc(o)}</option>`).join('');
     unitSel.disabled = false;
-    $('repUnitLabel').textContent = chineseScope() ? '哪個範圍？' : '哪一個單元？';
+    $('repUnitLabel').textContent = examScope() ? '哪個範圍？' : '哪一個單元？';
     fillLessons();
   }
   function fillLessons() {
     const s = subj(), u = s && s.units.find(x => x.name === unitSel.value);
-    if (!u) { lessonSel.innerHTML = `<option value="">${unitSel.value ? '—' : chineseScope() ? '先選範圍' : '先選單元'}</option>`; lessonSel.disabled = true; return; }
-    lessonSel.innerHTML = `<option value="">${chineseScope() ? '整個範圍（不確定是哪一課）' : WHOLE_UNIT}</option>` + u.lessons.map(l => `<option>${esc(l.name)}</option>`).join('');
+    if (!u) { lessonSel.innerHTML = `<option value="">${unitSel.value ? '—' : examScope() ? '先選範圍' : '先選單元'}</option>`; lessonSel.disabled = true; return; }
+    lessonSel.innerHTML = `<option value="">${examScope() ? (st.s === 'chinese' ? '整個範圍（不確定是哪一課）' : '整個範圍（不確定是哪個單元）') : WHOLE_UNIT}</option>` + u.lessons.map(l => `<option>${esc(l.name)}</option>`).join('');
     lessonSel.disabled = false;
   }
   $('repSubj').onclick = e => { const b = e.target.closest('.rep-chip'); if (!b) return; st.s = b.dataset.s; pick($('repSubj'), 's', st.s); fillUnits(); clearErr(); };
@@ -170,7 +170,7 @@ const REPORT_FORM = {
   form.onsubmit = e => {
     e.preventDefault();
     const desc = $('repDesc').value.trim();
-    const miss = !st.s ? '請選擇是哪一科。' : !unitSel.value ? (chineseScope() ? '請選擇是哪個範圍。' : '請選擇是哪一個單元。') : !st.t ? '請選擇是什麼問題。' : desc.length < 5 ? '請再多寫一點說明（至少 5 個字）。' : '';
+    const miss = !st.s ? '請選擇是哪一科。' : !unitSel.value ? (examScope() ? '請選擇是哪個範圍。' : '請選擇是哪一個單元。') : !st.t ? '請選擇是什麼問題。' : desc.length < 5 ? '請再多寫一點說明（至少 5 個字）。' : '';
     if (miss) { $('repErr').textContent = miss; return; }
     const where = $('repWhere').value.trim();
     const v = {

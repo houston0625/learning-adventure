@@ -91,67 +91,49 @@ window.CATALOG = [
   {
     id: 'math', name: '數學', open: true, dir: 'math',
     units: [
-      { name: '第一單元 一億以內的數', dir: 'unit-1', lessons: [
-        { name: '1-1 認識大數', file: 'lesson-1-1.html' },
-        { name: '1-2 比大小與大數加減', file: 'lesson-1-2.html' }
+      { name: '期中考（第 1～5 單元）', dir: 'midterm', lessons: [
+        { name: '1-1 認識大數', dir: 'unit-1', file: 'lesson-1-1.html' },
+        { name: '1-2 比大小與大數加減', dir: 'unit-1', file: 'lesson-1-2.html' },
+        { name: '第 2、4 單元共用練習｜乘除應用題：讀懂題目', dir: 'unit-2-4', file: 'lesson-1.html' },
+        { name: '3-1 量角器', dir: 'unit-3', file: 'lesson-3-1.html' },
+        { name: '3-2 旋轉角與角的合成分解', dir: 'unit-3', file: 'lesson-3-2.html' },
+        { name: '5-1 公里', dir: 'unit-5', file: 'lesson-5-1.html' }
       ] },
-      { name: '第二、四單元 整數的乘法與除法', dir: 'unit-2-4', lessons: [
-        { name: '乘除應用題：讀懂題目', file: 'lesson-1.html' }
-      ] },
-      { name: '第三單元 角度', dir: 'unit-3', lessons: [
-        { name: '3-1 量角器', file: 'lesson-3-1.html' },
-        { name: '3-2 旋轉角與角的合成分解', file: 'lesson-3-2.html' }
-      ] },
-      { name: '第五單元 公里', dir: 'unit-5', lessons: [
-        { name: '5-1 公里', file: 'lesson-5-1.html' }
-      ] },
-      { name: '第六單元 三角形', dir: 'unit-6', lessons: [
-        { name: '6-1 認識與分類三角形', file: 'lesson-6-1.html' },
-        { name: '6-2 畫三角形與全等三角形', file: 'lesson-6-2.html' },
-        { name: '第六單元 練習場', file: 'practice.html' }
-      ] },
-      { name: '第七單元 小數', dir: 'unit-7', lessons: [
-        { name: '7-1 認識二位小數', file: 'lesson-7-1.html' },
-        { name: '7-2 長度、比大小與小數加減', file: 'lesson-7-2.html' },
-        { name: '第七單元 練習場', file: 'practice.html' }
-      ] },
-      { name: '第八單元 整數四則計算', dir: 'unit-8', lessons: [
-        { name: '8-1 兩步驟的併式', file: 'lesson-8-1.html' },
-        { name: '8-2 併式與四則混合', file: 'lesson-8-2.html' },
-        { name: '第八單元 練習場', file: 'practice.html' }
-      ] },
-      { name: '第九單元 分數', dir: 'unit-9', lessons: [
-        { name: '9-1 認識與互換分數', file: 'lesson-9-1.html' },
-        { name: '9-2 分數的加減與整數倍', file: 'lesson-9-2.html' },
-        { name: '第九單元 練習場', file: 'practice.html' }
-      ] },
-      { name: '第十單元 統計圖', dir: 'unit-10', lessons: [
-        { name: '10-1 圖像統計圖與長條圖', file: 'lesson-10-1.html' },
-        { name: '10-2 折線圖與複雜的統計圖', file: 'lesson-10-2.html' },
-        { name: '第十單元 練習場', file: 'practice.html' }
+      { name: '期末考（第 6～10 單元）', dir: 'final', lessons: [
+        { name: '6-1 認識與分類三角形', dir: 'unit-6', file: 'lesson-6-1.html' },
+        { name: '6-2 畫三角形與全等三角形', dir: 'unit-6', file: 'lesson-6-2.html' },
+        { name: '第六單元 練習場', dir: 'unit-6', file: 'practice.html' },
+        { name: '7-1 認識二位小數', dir: 'unit-7', file: 'lesson-7-1.html' },
+        { name: '7-2 長度、比大小與小數加減', dir: 'unit-7', file: 'lesson-7-2.html' },
+        { name: '第七單元 練習場', dir: 'unit-7', file: 'practice.html' },
+        { name: '8-1 兩步驟的併式', dir: 'unit-8', file: 'lesson-8-1.html' },
+        { name: '8-2 併式與四則混合', dir: 'unit-8', file: 'lesson-8-2.html' },
+        { name: '第八單元 練習場', dir: 'unit-8', file: 'practice.html' },
+        { name: '9-1 認識與互換分數', dir: 'unit-9', file: 'lesson-9-1.html' },
+        { name: '9-2 分數的加減與整數倍', dir: 'unit-9', file: 'lesson-9-2.html' },
+        { name: '第九單元 練習場', dir: 'unit-9', file: 'practice.html' },
+        { name: '10-1 圖像統計圖與長條圖', dir: 'unit-10', file: 'lesson-10-1.html' },
+        { name: '10-2 折線圖與複雜的統計圖', dir: 'unit-10', file: 'lesson-10-2.html' },
+        { name: '第十單元 練習場', dir: 'unit-10', file: 'practice.html' }
       ] }
     ]
   },
   {
     id: 'social', name: '社會', open: true, dir: 'social',
     units: [
-      { name: '第一單元 家鄉的自然環境', dir: 'unit-1', lessons: [
-        { name: '1-1 家鄉在哪裡', file: 'lesson-1-1.html' },
-        { name: '1-2 家鄉的地形', file: 'lesson-1-2.html' },
-        { name: '1-3 氣候、水資源與生活', file: 'lesson-1-3.html' }
+      { name: '期中考（第 1、2 單元）', dir: 'midterm', lessons: [
+        { name: '1-1 家鄉在哪裡', dir: 'unit-1', file: 'lesson-1-1.html' },
+        { name: '1-2 家鄉的地形', dir: 'unit-1', file: 'lesson-1-2.html' },
+        { name: '1-3 氣候、水資源與生活', dir: 'unit-1', file: 'lesson-1-3.html' },
+        { name: '2-1 傳統住屋與生活', dir: 'unit-2', file: 'lesson-2-1.html' },
+        { name: '2-2 器物與生活', dir: 'unit-2', file: 'lesson-2-2.html' }
       ] },
-      { name: '第二單元 家鄉的傳統住屋與器物', dir: 'unit-2', lessons: [
-        { name: '2-1 傳統住屋與生活', file: 'lesson-2-1.html' },
-        { name: '2-2 器物與生活', file: 'lesson-2-2.html' }
-      ] },
-      { name: '第三單元 家鄉的傳統信仰與老街', dir: 'unit-3', lessons: [
-        { name: '3-1 信仰與生活', file: 'lesson-3-1.html' },
-        { name: '3-2 老街與生活', file: 'lesson-3-2.html' }
-      ] },
-      { name: '第四單元 家鄉的作息、節慶與節日', dir: 'unit-4', lessons: [
-        { name: '4-1 生活的作息', file: 'lesson-4-1.html' },
-        { name: '4-2 傳統的節慶', file: 'lesson-4-2.html' },
-        { name: '4-3 現代的節日', file: 'lesson-4-3.html' }
+      { name: '期末考（第 3、4 單元）', dir: 'final', lessons: [
+        { name: '3-1 信仰與生活', dir: 'unit-3', file: 'lesson-3-1.html' },
+        { name: '3-2 老街與生活', dir: 'unit-3', file: 'lesson-3-2.html' },
+        { name: '4-1 生活的作息', dir: 'unit-4', file: 'lesson-4-1.html' },
+        { name: '4-2 傳統的節慶', dir: 'unit-4', file: 'lesson-4-2.html' },
+        { name: '4-3 現代的節日', dir: 'unit-4', file: 'lesson-4-3.html' }
       ] }
     ]
   }
