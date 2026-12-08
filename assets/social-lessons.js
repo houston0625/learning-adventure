@@ -202,20 +202,94 @@ const SocialLesson = (() => {
       else if (round.kind === 'order') playOrder(game,round,state,progress,nextRound);
       else if (round.kind === 'explore') playExplore(game,round,state,progress,nextRound);
       else if (round.kind === 'write') playWrite(game,round,state,progress,nextRound);
+      else if (round.kind === 'calendar') playCalendar(game,round,state,progress,nextRound);
       else playQuestion(game,round,progress,nextRound);
       if (index >= lastRequired) button('打開重點整理','ghost-btn',openNotes);
     }
 
     function playQuestion(game, q, progress, nextRound) {
       const prompt = q.q;
-      sceneBackground(game,q.page,game.label);
+      const questionScene = q.picture ? {...game,icons:[]} : game;
+      sceneBackground(questionScene,q.page,q.stageTitle || game.label,q.picture?.clue);
       progress(0,1);
+      if (q.picture) {
+        stage.insertAdjacentHTML('beforeend',art.icon(q.picture.icon,304,228,1.6));
+        const clue = document.createElement('p');
+        clue.className = 'topic-detail';
+        clue.textContent = '圖中線索：'+q.picture.clue;
+        controls.append(clue);
+      }
+      if (q.calendar) {
+        const reference = document.createElement('details');
+        reference.className = 'topic-calendar';
+        const summary = document.createElement('summary');
+        summary.textContent = '查閱節慶月曆';
+        reference.append(summary,calendarPanel(q.calendar));
+        controls.append(reference);
+      }
       const ids = shuffle(q.opts.map((_, i) => i));
       askQ(escH(prompt),ids.map(i => escH(q.opts[i])),ids.indexOf(q.a),() => {
         progress(1,1);
         dialog('yellow','答對了！'+q.ex);
         button('繼續任務','primary-btn',nextRound).focus();
       },{hint:bookTip(q.page,q.tip)});
+    }
+
+    function calendarPanel(groups, active = 0, onView) {
+      const panel = document.createElement('section');
+      panel.className = 'topic-calendar-panel';
+      panel.setAttribute('aria-label','節慶月曆');
+      const switches = document.createElement('div');
+      switches.className = 'topic-calendar-switches';
+      const entries = document.createElement('div');
+      entries.setAttribute('aria-live','polite');
+      const buttons = groups.map(({label},i) => {
+        const control = document.createElement('button');
+        control.type = 'button';
+        control.className = 'tool';
+        control.textContent = label;
+        control.onclick = () => {
+          select(i);
+          onView?.(i);
+        };
+        switches.append(control);
+        return control;
+      });
+      function select(index) {
+        const group = groups[index];
+        buttons.forEach((control,i) => control.setAttribute('aria-pressed',String(i===index)));
+        entries.innerHTML = '<table><caption>'+escH(group.label)+'節慶</caption>'+
+          '<thead><tr><th scope="col">節慶</th><th scope="col">日期</th></tr></thead><tbody>'+
+          group.rows.map(({name,date}) => '<tr><th scope="row">'+escH(name)+'</th><td>'+escH(date)+'</td></tr>').join('')+
+          '</tbody></table>';
+        if (group.note) {
+          const note = document.createElement('p');
+          note.className = 'topic-calendar-note';
+          note.textContent = group.note;
+          entries.append(note);
+        }
+      }
+      panel.append(switches,entries);
+      select(active);
+      return panel;
+    }
+
+    function playCalendar(game, round, state, progress, nextRound) {
+      sceneBackground(game,round.page,round.prompt,'先比對曆法，再找日期。');
+      const active = state.calendarTab ?? 0;
+      state.seen.add(active);
+      const panel = calendarPanel(round.groups,active,index => {
+        state.calendarTab = index;
+        state.seen.add(index);
+        update();
+      });
+      controls.append(panel);
+      const next = button('開始易混淆練習','primary-btn',nextRound);
+      function update() {
+        progress(state.seen.size,round.groups.length);
+        next.disabled = state.seen.size < round.groups.length;
+      }
+      update();
     }
 
     function playMatch(game, round, state, progress, nextRound) {

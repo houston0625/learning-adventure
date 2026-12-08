@@ -30,12 +30,26 @@
     q(85,'賽夏族祖靈祭與漢人祭祖，課本指出兩者都有什麼心意？','敬祖、感恩和祈福',['都使用完全相同的供品','都必須在同一個地方舉行','都為了慶祝稻田收成'],'祭拜方式、場所與供品可不同，心意仍有共通處。','比較兩組照片和右下角對話。'),
     q(80,'參觀課本所說的阿美族豐年祭，想加入祭典歌舞時，應該怎麼做？','先詢問並遵守受邀和參加規則',['想跳就自行加入','要求所有人改成自己熟悉的跳法','把其他人的做法當作笑話'],'課本例子指出，外人要受邀才能參加祭典歌舞。','看看豐年祭欄位下方的對話。')
   ];
-  const dates = [
-    ['農曆十二月最後一天','農曆正月初一','農曆正月十五'],['農曆正月初一','農曆正月十五','農曆十二月最後一天'],
-    ['農曆正月十五','農曆五月初五','農曆七月十五'],['國曆 4 月 4～6 日','國曆 4 月中旬','國曆 4 月下旬'],
-    ['農曆五月初五','農曆七月十五','農曆八月十五'],['農曆七月十五','農曆正月十五','農曆八月十五'],
-    ['農曆八月十五','農曆七月十五','農曆五月初五']
-  ];
+  const calendar = ['農曆','國曆'].map(label => ({
+    label,
+    rows:festivals.filter(({day}) => day.startsWith(label)).map(({name,day}) => ({name,date:day.slice(2).trim()})),
+    note:label==='農曆' ? '找找看：哪三個節慶都在十五？它們各是哪一個月？' : '課本標示：清明節通常是 4 月 5 日，也可能是 4 日或 6 日。'
+  }));
+  const activityCards = [
+    {...q(82,'圖中的圍爐吃年夜飯，是哪個節慶的活動？','除夕',['春節','中秋節'],'除夕夜，家人會一起圍爐吃年夜飯。',activityTip),
+      picture:{icon:'hotpot',clue:'桌上擺著火鍋，家人坐在一起吃年夜飯。'}},
+    {...q(84,'圖中是哪個節慶的活動？','中元節',['元宵節','中秋節'],'課本用基隆放水燈介紹中元節的習俗。',activityTip),
+      picture:{icon:'waterLantern',clue:'有一盞水燈漂在水面上。'}},
+    {...q(84,'圖中是哪個節慶的活動？','中秋節',['元宵節','端午節'],'中秋節會和家人一起賞月、吃月餅。',activityTip),
+      picture:{icon:'moonCake',clue:'天上有一輪圓月，桌上有月餅。'}}
+  ].map(card => ({...card,stageTitle:'先看圖，猜猜是哪個節慶'}));
+  const calendarPractice = [
+    q(82,'查農曆。先圍爐，隔天拜年，這兩天照順序是？','十二月最後一天 → 正月初一',
+      ['正月初一 → 正月十五','正月十五 → 五月初五'],'除夕是舊年的最後一天，春節是新年的第一天。',cardTip),
+    q('83～84','從正月十五、七月十五到八月十五，三個節慶的順序是？','元宵節 → 中元節 → 中秋節',
+      ['中元節 → 元宵節 → 中秋節','元宵節 → 中秋節 → 中元節'],'三個節慶都在農曆十五，月份分別是正月、七月和八月。','比較元宵、中元和中秋的日期標籤。'),
+    q(83,'三張節慶卡都貼在農曆區，哪一張要移到國曆？','清明節',['端午節','元宵節'],'清明用國曆，端午和元宵用農曆。',cardTip)
+  ].map(question => ({...question,calendar,stageTitle:'用月曆解開容易混淆的題目'}));
   mount({
     unit:4,title:'傳統的節慶',master:'傳統節慶',gameIcons:['lantern','moon','field'],
     intro:{page:'70～71',lead:'帶著日曆拜訪各種節慶，看看人們為什麼相聚！'},
@@ -46,11 +60,10 @@
         match('80～81','把祭典配到課本說的目的',indigenous.map(([, ,meaning]) => meaning),
           indigenous.map(([,name,meaning,page]) => [name,meaning,'這就是課本中'+name+'的主要心意。',page]),festivalTip)
       ]},
-      {label:'兩種日期標籤',page:'82～84',task:'先分農曆和國曆，再把節慶放到對的日期。',icons:['calendar'],rounds:[
-        match('82～84','每個節慶要看哪一種日期？',[{label:'農曆',icon:'moon'},{label:'國曆',icon:'sun'}],
-          festivals.map(({name,day,page}) => [name,day.slice(0,2),name+'的課本日期用'+day.slice(0,2)+'標示。',page]),cardTip),
-        ...festivals.map(({name,page},i) => q(page,name+'的日期是哪一天？',dates[i][0],dates[i].slice(1),
-          name+'的課本日期是'+dates[i][0]+'。',cardTip))
+      {label:'節慶月曆',page:'82～84',task:'先看圖認活動，再翻月曆查日期。',icons:['calendar'],rounds:[
+        ...activityCards,
+        {kind:'calendar',page:'82～84',prompt:'翻翻國曆和農曆，找出節慶日期',groups:calendar},
+        ...calendarPractice
       ]},
       {label:'節慶準備箱',page:'82～84',task:'找到活動所屬的節慶，再想想它有什麼意義。',icons:['lantern','moon'],rounds:[
         match('83～84','把活動送到正確的節慶',festivals.slice(2).map(item => item.name),
