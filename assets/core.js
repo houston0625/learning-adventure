@@ -131,9 +131,12 @@ const pikG=Pik.pikG;
 function pikAt(k,x,feetY,s=.55,cls=''){
   return `<g id="pk-${k}" class="pik ${cls}" transform="translate(${(x-50*s).toFixed(1)},${(feetY-148*s).toFixed(1)}) scale(${s})">${pikG(k)}</g>`;
 }
-function portrait(k,cls=''){return `<svg viewBox="-5 -24 110 178" aria-hidden="true"><g class="pik ${cls}">${pikG(k)}</g></svg>`}
+const guide=document.body.dataset;
+function portrait(k,cls=''){
+  if(guide.guideImage) return `<img class="guide-face" src="${guide.guideImage}" alt="">`;
+  return  `<svg viewBox="-5 -24 110 178" aria-hidden="true"><g class="pik ${cls}">${pikG(k)}</g></svg>`}
 /* the whole crew standing in a row, every other one waving (opening scenes) */
-function crewRow(x0,x1,feetY,s=.5,order=CREW){const n=order.length;return order.map((k,i)=>pikAt(k,x0+(x1-x0)*i/(n-1),feetY,s,i%2?'':'wave')).join('')}
+function crewRow(x0,x1,feetY,s=.5,order=CREW){if(guide.guideImage) return '';const n=order.length;return order.map((k,i)=>pikAt(k,x0+(x1-x0)*i/(n-1),feetY,s,i%2?'':'wave')).join('')}
 
 /* ---------- dialog ---------- */
 let lines=[],li=0,onLinesDone=null;
@@ -141,8 +144,8 @@ function setDialog(who,text,warn){
   const c=PIK[who];
   $('#portrait').innerHTML=portrait(who);
   $('#portrait').style.background=c.soft;
-  $('#who').textContent=c.name;
-  $('#who').style.background=c.body;
+  $('#who').textContent=guide.guideName || c.name;
+  $('#who').style.background=guide.guideName ? '#41654e' : c.body;
   $('#line').innerHTML=(warn?`<span class="warn-tag">${ICON_WARN}注意安全</span><br>`:'')+text;
   $('#dialog').classList.toggle('warn',!!warn);
   $('#line').dataset.say=text;
@@ -300,7 +303,7 @@ function renderBar(){
 function showResult(){
   const s=score(),n=QUIZ.filter((_,i)=>correct(i)).length;
   const msg=s===100?`全部答對！你是${MASTER}大師！`:s>=80?'好厲害！看看答錯的題目，下次就全對了！':s>=60?'不錯喔！看看解說，再挑戰一次！':'沒關係！看看下面的解說，我們再試一次！';
-  const crew=CREW;
+  const crew=guide.guideImage ? [CREW[0]] : CREW;
   $('#result').innerHTML=`<section class="result"><div class="score-box"><span class="score">${s}</span><span class="score-l">分</span></div>
     <div><p class="msg">${msg}</p><p>答對 ${n} 題，答錯 ${QUIZ.length-n} 題。往下看每一題的答案和解說。</p>
     <div class="piks-row">${crew.map(k=>portrait(k,'talking')).join('')}</div>

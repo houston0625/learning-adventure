@@ -9,10 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../../assets/core.css?v=1.31.0">
-<link rel="stylesheet" href="../../assets/drill.css?v=1.31.0">
+<link rel="stylesheet" href="../../assets/core.css?v=1.32.0">
+<link rel="stylesheet" href="../../assets/drill.css?v=1.32.0">
+<style>
+body{background:#f1f3e9;--leaf:#3e7459;--leaf-deep:#2b513e;--line:#c3d0bb}
+.dialog{background:#fffcf1}
+.portrait,.guide-face{width:72px;height:72px;border-radius:50%;overflow:hidden}
+.guide-face{display:block;object-fit:cover;flex:none}
+#who{color:white}
+</style>
 </head>
-<body>
+<body data-guide-name="芙麗蓮" data-guide-image="frieren.jpg">
 <div id="app">
   <header class="topbar">
     <div class="brand">
@@ -61,16 +68,28 @@
   </div>
 </div>
 <footer class="fan-note">非官方、粉絲自製教材・僅供學習使用</footer>
-<script src="../../assets/pikmin.js?v=1.31.0"></script>
-<script src="../../assets/core.js?v=1.31.0"></script>
-<script src="../../assets/drill.js?v=1.31.0"></script>
-<script src="../../assets/sciunit.js?v=1.31.0"></script>
-<script src="../../assets/sci3.js?v=1.31.0"></script>
+<script src="../../assets/pikmin.js?v=1.32.0"></script>
+<script src="../../assets/core.js?v=1.32.0"></script>
+<script src="../../assets/drill.js?v=1.32.0"></script>
+<script src="../../assets/sciunit.js?v=1.32.0"></script>
+<script src="../../assets/sci3.js?v=1.32.0"></script>
 <script>
 /* 題目、關卡、重點整理都在 assets/sci3.js */
-SCI3.lesson('3-2');
+SCI3.lesson('3-2', {
+  hello:'我是芙麗蓮。把巧克力放進口袋，它會發生什麼變化呢？',
+  introArt: `<rect width="800" height="450" fill="#faf5e4"/>
+    <text x="64" y="140" font-size="32" font-weight="700" fill="#345440">溫度對物質的影響</text>
+    <text x="64" y="190" font-size="22" fill="#526348">觀察巧克力受熱前後的形狀。</text>
+    <g fill="#895337" stroke="#593726" stroke-width="4">
+      <rect x="110" y="255" width="156" height="84" rx="8"/>
+      <path d="M162 255v84m52-84v84m-104-42h156" fill="none"/>
+      <path d="M528 295q12-22 43-18c30 4 29 18 56 19s54 13 44 27c-13 19-57 13-82 18s-77 0-84-15q-8-15 23-31Z"/>
+    </g>
+    <path d="M323 298h128m-20-15 20 15-20 15" fill="none" stroke="#ae652e" stroke-width="6" stroke-linecap="round"/>
+    <g text-anchor="middle" font-size="22" fill="#46392e"><text x="188" y="390">原來的巧克力</text><text x="387" y="274">加熱</text><text x="589" y="390">融化的巧克力</text></g>`
+});
 </script>
-<script src="../../assets/catalog.js?v=1.31.0"></script>
-<script src="../../assets/report.js?v=1.31.0"></script>
+<script src="../../assets/catalog.js?v=1.32.0"></script>
+<script src="../../assets/report.js?v=1.32.0"></script>
 </body>
 </html>

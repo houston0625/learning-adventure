@@ -35,7 +35,7 @@ const SCIUNIT=(()=>{
     const bonusItems=()=>secs.flatMap(s=>LESSONS[s].levels.filter(l=>l.bonus).flatMap(l=>l.items));
     const notesHTML=L=>L.notes.map(([c,h,li])=>`<section class="note ${c}"><h3><i></i>${h}</h3><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></section>`).join('');
 
-    function lesson(sec){
+    function lesson(sec, options={}){
       const L=LESSONS[sec];
       DRILL.setBG(BG[sec]);
       QUIZ_TITLE=`小測驗：${L.title}`;MASTER=L.master;
@@ -43,9 +43,9 @@ const SCIUNIT=(()=>{
       document.querySelector('#notes .notes-grid').innerHTML=notesHTML(L);
       const lastMain=L.levels.map(l=>!l.bonus).lastIndexOf(true);
       let notesShown=false;
-      const talk=[{who:L.who,t:L.hello},{who:'red',t:'答錯了，我會告訴你翻到課本第幾頁。課本放旁邊喔！'}];
+      const talk=[{who:L.who,t:options.hello || L.hello},{who:'red',t:'答錯了，我會告訴你翻到課本第幾頁。課本放旁邊喔！'}];
       const intro=()=>{
-        stage.innerHTML=BG[sec]()+`<text x="400" y="190" text-anchor="middle" class="ttl">${L.title}</text><text x="400" y="236" text-anchor="middle" class="lbl">自然・第 ${no} 單元 ${sec}</text>`+crewRow(110,690,446,.42)+DRILL.bookPill(L.pages);
+        stage.innerHTML=(options.introArt || BG[sec]()+`<text x="400" y="190" text-anchor="middle" class="ttl">${L.title}</text><text x="400" y="236" text-anchor="middle" class="lbl">自然・第 ${no} 單元 ${sec}</text>`+crewRow(110,690,446,.42))+DRILL.bookPill(L.pages);
         setDialog(L.who,'按「開始冒險」！說明很少，題目很多，每次都不一樣喔！');
         introStart(talk,'準備好了！按「下一步」開始練習。');
       };
