@@ -9,10 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="../../assets/core.css?v=1.32.0">
-<link rel="stylesheet" href="../../assets/drill.css?v=1.32.0">
+<link rel="stylesheet" href="../../assets/core.css?v=1.33.0">
+<link rel="stylesheet" href="../../assets/drill.css?v=1.33.0">
+<link rel="stylesheet" href="../../assets/science-final/lesson.css?v=1.33.0">
 </head>
-<body>
+<body class="night" data-guide-name="費倫" data-guide-image="../../assets/science-final/fern-face.jpg">
 <div id="app">
   <header class="topbar">
     <div class="brand">
@@ -61,16 +62,19 @@
   </div>
 </div>
 <footer class="fan-note">非官方、粉絲自製教材・僅供學習使用</footer>
-<script src="../../assets/pikmin.js?v=1.32.0"></script>
-<script src="../../assets/core.js?v=1.32.0"></script>
-<script src="../../assets/drill.js?v=1.32.0"></script>
-<script src="../../assets/sciunit.js?v=1.32.0"></script>
-<script src="../../assets/sci4.js?v=1.32.0"></script>
+<script src="../../assets/pikmin.js?v=1.33.0"></script>
+<script src="../../assets/core.js?v=1.33.0"></script>
+<script src="../../assets/drill.js?v=1.33.0"></script>
+<script src="../../assets/sciunit.js?v=1.33.0"></script>
+<script src="../../assets/sci4.js?v=1.33.0"></script>
 <script>
 /* 題目、關卡、重點整理都在 assets/sci4.js */
-SCI4.lesson('4-3');
+SCI4.lesson('4-3', {
+  hello:'我是費倫。在生活中，哪些訊息要用耳朵聽、用眼睛看？',
+  introArt:SCIUNIT.illustratedIntro('../../assets/science-final/lesson-4-3.svg','在生活中，哪些訊息要用耳朵聽、用眼睛看？')
+});
 </script>
-<script src="../../assets/catalog.js?v=1.32.0"></script>
-<script src="../../assets/report.js?v=1.32.0"></script>
+<script src="../../assets/catalog.js?v=1.33.0"></script>
+<script src="../../assets/report.js?v=1.33.0"></script>
 </body>
 </html>

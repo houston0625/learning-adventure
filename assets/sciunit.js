@@ -18,6 +18,12 @@ const SCIUNIT=(()=>{
     sort:(id,q,item,b,bs,p,tip)=>({id,k:'sort',q,item,b,bs,p,tip})
   };
 
+  function illustratedIntro(image, prompt){
+    return `<rect width="800" height="450" fill="#faf8ef"/>
+      <image href="${image}" x="144" y="72" width="512" height="288"/>
+      <text x="400" y="408" text-anchor="middle" font-size="26" fill="#304539">${prompt}</text>`;
+  }
+
   function make(cfg){
     const {no,name,LESSONS,BG}=cfg;
     const unit=`自然四上・第 ${no} 單元 ${name}`;
@@ -79,5 +85,5 @@ const SCIUNIT=(()=>{
 
     return {cfg,unit,LESSONS,lesson,practicePage,secItems,bonusItems};
   }
-  return {make,...helpers};
+  return {make,illustratedIntro,...helpers};
 })();

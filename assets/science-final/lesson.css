@@ -1,0 +1,8 @@
+
+body{background:#f1f3e9;--leaf:#3e7459;--leaf-deep:#2b513e;--line:#c3d0bb}
+.dialog{background:#fffcf1}
+.portrait,.guide-face{width:72px;height:72px;border-radius:50%;overflow:hidden}
+.guide-face{display:block;object-fit:cover;flex:none}
+#who{color:white}
+
+body.night{background:#eeeff6;--leaf:#515d87;--leaf-deep:#394161;--line:#c8cde0}.night .dialog{background:#fcfaff}

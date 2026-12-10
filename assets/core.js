@@ -132,19 +132,19 @@ function pikAt(k,x,feetY,s=.55,cls=''){
   return `<g id="pk-${k}" class="pik ${cls}" transform="translate(${(x-50*s).toFixed(1)},${(feetY-148*s).toFixed(1)}) scale(${s})">${pikG(k)}</g>`;
 }
 const guide=document.body.dataset;
-function portrait(k,cls=''){
-  if(guide.guideImage) return `<img class="guide-face" src="${guide.guideImage}" alt="">`;
+function portrait(k,cls='',image=guide.guideImage){
+  if(image) return `<img class="guide-face" src="${image}" alt="">`;
   return  `<svg viewBox="-5 -24 110 178" aria-hidden="true"><g class="pik ${cls}">${pikG(k)}</g></svg>`}
 /* the whole crew standing in a row, every other one waving (opening scenes) */
 function crewRow(x0,x1,feetY,s=.5,order=CREW){if(guide.guideImage) return '';const n=order.length;return order.map((k,i)=>pikAt(k,x0+(x1-x0)*i/(n-1),feetY,s,i%2?'':'wave')).join('')}
 
 /* ---------- dialog ---------- */
 let lines=[],li=0,onLinesDone=null;
-function setDialog(who,text,warn){
+function setDialog(who,text,warn,speaker){
   const c=PIK[who];
-  $('#portrait').innerHTML=portrait(who);
+  $('#portrait').innerHTML=portrait(who,'',speaker?.image);
   $('#portrait').style.background=c.soft;
-  $('#who').textContent=guide.guideName || c.name;
+  $('#who').textContent=speaker?.name || guide.guideName || c.name;
   $('#who').style.background=guide.guideName ? '#41654e' : c.body;
   $('#line').innerHTML=(warn?`<span class="warn-tag">${ICON_WARN}注意安全</span><br>`:'')+text;
   $('#dialog').classList.toggle('warn',!!warn);
