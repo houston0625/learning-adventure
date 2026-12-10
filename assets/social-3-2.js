@@ -18,7 +18,10 @@
   ];
   mount({
     unit:3,title:'老街與生活',master:'老街導覽',gameIcons:['street','temple','lantern'],
-    intro:{page:62,lead:'拿起導覽卡，我們一起找出老街的故事！'},
+    intro:{prompt:"今天你是三峽老街的小導覽員。第一站想帶我去哪裡？",choices:[
+      ["street","到騎樓找躲雨的地方","騎樓可以遮陽避雨。那麼店面和樓上又是誰在用？","走進老街的街屋",65],
+      ["temple","到廟口找市集的起點","廟口有人聚集，小販也來做生意。試著排出街道形成的故事。","廟口長出一條街",64]
+    ]},
     games:[
       {label:'三峽老街尋寶',page:'62～63',task:'把找到的導覽線索放進正確的類別。',icons:['street','temple'],rounds:[
         explore('62～63','在老街示意圖找找有哪些線索',[

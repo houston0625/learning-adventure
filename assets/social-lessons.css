@@ -30,3 +30,5 @@
 #controls .primary-btn,#controls .ghost-btn,#controls .tool{min-height:44px}
 @media(max-width:640px){#stage .book-pill{transform:translate(12px,12px) scale(1.45)}}
 @media(max-width:380px){.topic-options{grid-template-columns:1fr}}
+
+.topic-options .ans[aria-pressed="true"]{outline:3px solid var(--leaf);background:var(--leaf-soft)}

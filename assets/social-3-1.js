@@ -18,7 +18,10 @@
 
   mount({
     unit:3,title:'信仰與生活',master:'信仰生活觀察',gameIcons:['temple','rainbow','church'],
-    intro:{page:53,lead:'從廟口出發，一起看看不同的信仰怎麼走進生活！'},
+    intro:{prompt:"朋友星期日要去教會。你想約他打球，會先問哪一句？",choices:[
+      ["calendar","星期六你有空嗎？","換一天也能玩在一起。來找找大家都有空的時間。","一起約打球",58],
+      ["church","星期日有什麼活動？","先聽朋友介紹，再一起約時間，也是一種尊重。","一起約打球",58]
+    ]},
     games:[
       {label:'找到祭典的心意',page:54,task:'把祭典與它的心意配成一對。',icons:['letter','field'],rounds:[
         match(54,'祭典有哪些心意？',['感謝與追念祖先','祈求天神保佑、團結族人'],[

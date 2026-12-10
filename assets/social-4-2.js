@@ -52,7 +52,10 @@
   ].map(question => ({...question,calendar,stageTitle:'用月曆解開容易混淆的題目'}));
   mount({
     unit:4,title:'傳統的節慶',master:'傳統節慶',gameIcons:['lantern','moon','field'],
-    intro:{page:'70～71',lead:'帶著日曆拜訪各種節慶，看看人們為什麼相聚！'},
+    intro:{prompt:"節慶準備箱裡有兩條線索。你想先打開哪一個？",choices:[
+      ["lantern","有燈謎的信封","看燈會、猜燈謎，是元宵節的線索。到月曆裡找找農曆正月十五。","節慶月曆",83],
+      ["moon","裝著柚子的袋子","柚子和賞月讓人想到中秋節。來幫其他節慶也找齊用品。","節慶準備箱",84]
+    ]},
     games:[
       {label:'祭典來信',page:'80～81',task:'找出祭典是哪一族的，以及它要表達的心意。',icons:['field','letter'],rounds:[
         match('80～81','把祭典來信送給對應的族群',indigenous.map(([people]) => people),

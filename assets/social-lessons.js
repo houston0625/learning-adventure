@@ -116,7 +116,7 @@ const SocialLesson = (() => {
         '<rect x="36" y="163" width="728" height="50" rx="17" fill="#fff" fill-opacity=".93"/>'+
         wrappedText(400,195,prompt,690,21)+
         (subtitle ? wrappedText(400,411,subtitle,710,19) : '')+
-        pikAt(game.bonus ? 'rock' : 'white',63,432,.41,'wave')+bookPill(page);
+        bookPill(page);
     }
 
     function dialog(who, message) {
@@ -125,16 +125,28 @@ const SocialLesson = (() => {
     }
 
     function showIntro() {
-      const icons = gameIcons.map((key, i) => art.icon(key,400+(i-1)*170-54,119,1)).join('');
-      stage.innerHTML = art.landscape(800,450,unit)+icons+
-        wrappedText(400,109,title,700,36)+crewRow(78,722,405,.62)+bookPill(intro.page);
-      setDialog('yellow',escH(intro.lead));
-      const greetings = [
-        intro.lead, '答錯時，我會帶你翻課本。', '我來陪你看看生活裡的例子。',
-        '把線索排一排，我們一起找出關聯。', '仔細看圖和標籤，線索就在旁邊。',
-        '準備好挑戰了嗎？', '上面的關卡都能自由選。', '最後來挑戰十題小測驗！'
-      ];
-      introStart(CREW.map((who,i) => ({who,t:greetings[i]})),'小夥伴都到齊了，按「下一步」出發！');
+      const photo = unit === 3 ? 'flower-field' : 'fern';
+      function render(icon, caption, page) {
+        stage.innerHTML = '<rect width="800" height="450" fill="#faf7ed"/>'+
+          '<image href="../../assets/science-final/'+photo+'.jpg" x="480" width="320" height="450" preserveAspectRatio="xMidYMid slice"/>'+
+          art.icon(icon,171,126,1.12)+wrappedText(240,310,caption,420,26,true)+bookPill(page);
+      }
+      const choices = intro.choices.map(([icon,label,reply,scene,page]) => ({icon,label,reply,scene,page}));
+      render(gameIcons[0],title,choices[0].page);
+      setDialog('yellow',escH(intro.prompt));
+      setTask('選一個你想試的做法。');
+      const panel = panelButtonGroup(choices,(choice,selected) => {
+        unlockAudio();
+        for (const item of panel.children) item.setAttribute('aria-pressed',String(item === selected));
+        render(choice.icon,choice.label,choice.page);
+        dialog('yellow',choice.reply);
+        taskDone('可以看看另一個選擇，或前往你選的關卡。');
+        enter.hidden = false;
+        enter.textContent = '前往「'+choice.scene+'」';
+        enter.onclick = () => goTo(1+games.findIndex(game => game.label === choice.scene));
+      });
+      const enter = button('前往關卡','primary-btn',() => {});
+      enter.hidden = true;
     }
 
     function advance(game, index, state) {
