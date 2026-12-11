@@ -62,29 +62,25 @@ window.CATALOG = [
   {
     id: 'science', name: '自然', open: true, dir: 'science',
     units: [
-      { name: '第 1 單元 閃亮的天空', dir: 'unit-1', lessons: [
-        { name: '1-1 一天的天空', file: 'lesson-1-1.html' },
-        { name: '1-2 月亮的位置', file: 'lesson-1-2.html' },
-        { name: '1-3 月相的變化', file: 'lesson-1-3.html' }
+      { name: '期中考（第 1、2 單元）', dir: 'midterm', lessons: [
+        { name: '1-1 一天的天空', dir: 'unit-1', file: 'lesson-1-1.html' },
+        { name: '1-2 月亮的位置', dir: 'unit-1', file: 'lesson-1-2.html' },
+        { name: '1-3 月相的變化', dir: 'unit-1', file: 'lesson-1-3.html' },
+        { name: '2-1 認識水域環境', dir: 'unit-2', file: 'lesson-2-1.html' },
+        { name: '2-2 水生植物', dir: 'unit-2', file: 'lesson-2-2.html' },
+        { name: '2-3 水生動物', dir: 'unit-2', file: 'lesson-2-3.html' },
+        { name: '2-4 珍惜水域環境', dir: 'unit-2', file: 'lesson-2-4.html' },
+        { name: '第 2 單元 練習場', dir: 'unit-2', file: 'practice.html' }
       ] },
-      { name: '第 2 單元 水域環境', dir: 'unit-2', lessons: [
-        { name: '2-1 認識水域環境', file: 'lesson-2-1.html' },
-        { name: '2-2 水生植物', file: 'lesson-2-2.html' },
-        { name: '2-3 水生動物', file: 'lesson-2-3.html' },
-        { name: '2-4 珍惜水域環境', file: 'lesson-2-4.html' },
-        { name: '第 2 單元 練習場', file: 'practice.html' }
-      ] },
-      { name: '第 3 單元 物質變變變', dir: 'unit-3', lessons: [
-        { name: '3-1 影響物質變化的因素', file: 'lesson-3-1.html' },
-        { name: '3-2 溫度對物質的影響', file: 'lesson-3-2.html' },
-        { name: '3-3 酸與鹼對物質的影響', file: 'lesson-3-3.html' },
-        { name: '第 3 單元 練習場', file: 'practice.html' }
-      ] },
-      { name: '第 4 單元 聲光世界真有趣', dir: 'unit-4', lessons: [
-        { name: '4-1 聲音的產生與傳播', file: 'lesson-4-1.html' },
-        { name: '4-2 光的直進與反射', file: 'lesson-4-2.html' },
-        { name: '4-3 聲音和光的應用', file: 'lesson-4-3.html' },
-        { name: '第 4 單元 練習場', file: 'practice.html' }
+      { name: '期末考（第 3、4 單元）', dir: 'final', lessons: [
+        { name: '3-1 影響物質變化的因素', dir: 'unit-3', file: 'lesson-3-1.html' },
+        { name: '3-2 溫度對物質的影響', dir: 'unit-3', file: 'lesson-3-2.html' },
+        { name: '3-3 酸與鹼對物質的影響', dir: 'unit-3', file: 'lesson-3-3.html' },
+        { name: '第 3 單元 練習場', dir: 'unit-3', file: 'practice.html' },
+        { name: '4-1 聲音的產生與傳播', dir: 'unit-4', file: 'lesson-4-1.html' },
+        { name: '4-2 光的直進與反射', dir: 'unit-4', file: 'lesson-4-2.html' },
+        { name: '4-3 聲音和光的應用', dir: 'unit-4', file: 'lesson-4-3.html' },
+        { name: '第 4 單元 練習場', dir: 'unit-4', file: 'practice.html' }
       ] }
     ]
   },
